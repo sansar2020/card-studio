@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanskriti & Wishes Card Studio — World Sathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@500;600;700&family=Rozha+One&family=Space+Grotesk:wght@600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            display: ['Space Grotesk', 'Noto Sans Devanagari', 'sans-serif'],
+            serif: ['Playfair Display', 'Tiro Devanagari Hindi', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+    #previewStage {
+      background: radial-gradient(circle at 50% 30%, #1e150c 0%, #0b0e17 58%, #04060b 100%);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .glass-bar {
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .canvas-shadow {
+      box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- SLIM 50PX WORLD SATHI HEADER -->
+  <nav class="glass-bar w-full h-[50px] shrink-0 bg-slate-950/95 border-b border-slate-800/90 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="https://worldsathi.com" target="_blank" rel="noopener" class="flex items-center gap-2 min-w-0">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 flex items-center justify-center text-slate-950 font-display font-extrabold text-xs shrink-0">
+          WS
+        </span>
+        <span class="font-display font-extrabold text-sm tracking-tight text-white truncate">
+          Sanskriti &amp; <span class="text-amber-400">Wishes</span>
+        </span>
+      </a>
+      <span class="hidden md:inline-block text-slate-700">|</span>
+      <span class="hidden md:inline-block text-[11px] text-slate-400 truncate">
+        36 Frames • 32 Grids • 24 Gradients • Resizable Photo Portraits • CSV Sync
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button id="openHelpGuideBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-semibold text-emerald-300 transition cursor-pointer">
+        <span>📘</span>
+        <span class="hidden sm:inline">Help Guide (.MD)</span>
+        <span class="sm:hidden">Help</span>
+      </button>
+      <button id="openQuoteBankBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-amber-300 transition cursor-pointer">
+        <span>📜</span>
+        <span id="headerListCountBadge">List</span>
+      </button>
+      <button id="topShareCardBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[11px] font-display font-bold text-amber-300 transition cursor-pointer">
+        <span>📲</span>
+        <span>Share</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE-FIRST WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row w-full">
+
+    <aside id="customizerSidebar" class="order-2 lg:order-1 w-full lg:w-[445px] xl:w-[475px] shrink-0 bg-slate-900/95 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col lg:h-[calc(100vh-50px)] lg:sticky lg:top-[50px] z-20">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h1 class="font-display font-bold text-base text-white">Wishes &amp; Wisdom Card Studio</h1>
+          <p class="text-xs text-slate-400">36 Frames • 32 Grids • Resizable Honoree &amp; Sender Photos</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="sheetConfigBtn" type="button" title="Excel/CSV Format, Contribute Quotes & Google Sheet Sync" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 font-semibold transition cursor-pointer">
+            CSV / Sheet
+          </button>
+          <button id="resetStudioBtn" type="button" title="Reset all card settings cleanly" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Controls -->
+      <div class="p-4 sm:p-5 space-y-6 overflow-y-auto flex-1">
+
+        <!-- SECTION 1: CATEGORY, LANGUAGE & VALIDATED CSV QUOTE CONTRIBUTION -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-amber-400">
+              1. Category, Language &amp; Quote CSV
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button id="browseCategoryListBtn" type="button" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+                📋 Browse
+              </button>
+              <button id="shuffleQuoteBtn" type="button" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition cursor-pointer">
+                ✨ Next
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2">
+            <select id="dynamicCategorySelect" aria-label="Select Wish Category" title="Categories synced from Google Sheet & your imported CSV"
+              class="col-span-8 px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-xs font-semibold text-amber-200 focus:outline-none focus:border-amber-400">
+            </select>
+            <button id="downloadCsvTemplateBtn" type="button" title="Download sample CSV template (5 sample quotes) to add your own"
+              class="col-span-4 px-2 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-semibold text-emerald-300 transition cursor-pointer truncate">
+              📥 CSV Format
+            </button>
+          </div>
+
+          <!-- Language Switcher -->
+          <div>
+            <span class="block text-xs font-medium text-slate-300 mb-1.5">Language / Regional Script</span>
+            <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+              <button type="button" data-lang="bilingual" class="lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer">Hindi + Eng</button>
+              <button type="button" data-lang="hindi" class="lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">हिन्दी</button>
+              <button type="button" data-lang="english" class="lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">English</button>
+              <button type="button" data-lang="regional" class="lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">Regional Paste</button>
+            </div>
+          </div>
+
+          <!-- Validated CSV Upload Box -->
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="quoteSourceStatusText" class="text-[11px] text-slate-300 truncate">Upload valid CSV to use now &amp; share with library</span>
+              <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer shrink-0">
+                📂 Upload CSV
+                <input id="importQuotesInput" type="file" accept=".csv" class="hidden" aria-label="Upload validated CSV quotes file" />
+              </label>
+            </div>
+            <p id="csvValidationFeedback" class="hidden text-[11px] font-medium"></p>
+          </div>
+        </div>
+
+        <hr class="border-slate-800/80" />
+
+        <!-- SECTION 2: SALUTATION, PRESENTED TO (HONOREE), SENDER & 20 EMOJIS -->
+        <div class="space-y-3">
+          <span class="block text-xs font-display font-bold uppercase tracking-wider text-rose-400">
+            2. Salutation, Presented To, Sender &amp; Emojis
+          </span>
+
+          <!-- Quick Salutation Chips -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-sal="सादर प्रणाम" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">सादर प्रणाम</button>
+            <button type="button" data-sal="Presented To" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">Presented To</button>
+            <button type="button" data-sal="Warmest Wishes" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">Warmest Wishes</button>
+            <button type="button" data-sal="प्रिय" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">प्रिय</button>
+            <button type="button" data-sal="Happy Birthday" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">Happy Birthday</button>
+            <button type="button" data-sal="Happy Anniversary" class="sal-chip px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer">Happy Anniversary</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="salutationInput" class="block text-xs font-medium text-slate-300 mb-1">Salutation / Presented To Label</label>
+              <input id="salutationInput" type="text" maxlength="32" value="सादर प्रणाम" placeholder="e.g., Presented To / सादर प्रणाम"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="recipientNameInput" class="block text-xs font-medium text-slate-300 mb-1">Honoree / Recipient Name</label>
+              <input id="recipientNameInput" type="text" maxlength="36" value="" placeholder="e.g., Aarav Ji"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- Font Combination & Message Font Size Slider -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="fontComboSelect" class="block text-xs font-medium text-slate-300 mb-1">Font Combination</label>
+              <select id="fontComboSelect" title="Select Heading and Message Font Combination" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="classic">Royal Serif + Devanagari</option>
+                <option value="modern">Modern Sans + Clean Hindi</option>
+                <option value="heritage">Cinzel Heritage + Tiro</option>
+                <option value="poetic">Lora Poetic + Rozha Display</option>
+                <option value="editorial">Poppins Crisp + Serif</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="fontSizeSlider" class="block text-xs font-medium text-slate-300">Message Text Size</label>
+                <span id="fontSizeValueLabel" class="text-[10px] font-mono text-amber-300">34px</span>
+              </div>
+              <input id="fontSizeSlider" type="range" min="22" max="54" step="1" value="34" class="w-full accent-amber-400 cursor-pointer mt-1.5" />
+            </div>
+          </div>
+
+          <!-- Short Message Editor + 20 Popular Emojis -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="messageBodyInput" class="block text-xs font-medium text-slate-300">Wish / Shloka Text</label>
+              <span id="charCountLabel" class="text-[10px] font-mono text-slate-400">0/240</span>
+            </div>
+            <textarea id="messageBodyInput" rows="3" maxlength="240" placeholder="Pick from list or paste Hindi, English, or regional language message..."
+              class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700/80 text-xs sm:text-sm text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+
+            <div class="mt-1.5 p-2 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+              <span class="block text-[10px] text-slate-400 font-medium">Tap to Insert Popular Emoji:</span>
+              <div class="grid grid-cols-10 gap-1">
+                <button type="button" data-emoji="🙏" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🙏</button>
+                <button type="button" data-emoji="🪔" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🪔</button>
+                <button type="button" data-emoji="🌸" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🌸</button>
+                <button type="button" data-emoji="✨" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">✨</button>
+                <button type="button" data-emoji="🎂" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🎂</button>
+                <button type="button" data-emoji="💐" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">💐</button>
+                <button type="button" data-emoji="❤️" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">❤️</button>
+                <button type="button" data-emoji="🌞" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🌞</button>
+                <button type="button" data-emoji="🎉" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🎉</button>
+                <button type="button" data-emoji="🕉️" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🕉️</button>
+                <button type="button" data-emoji="🌺" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🌺</button>
+                <button type="button" data-emoji="🪷" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🪷</button>
+                <button type="button" data-emoji="🌟" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🌟</button>
+                <button type="button" data-emoji="🥳" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🥳</button>
+                <button type="button" data-emoji="🎊" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🎊</button>
+                <button type="button" data-emoji="🎁" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🎁</button>
+                <button type="button" data-emoji="💖" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">💖</button>
+                <button type="button" data-emoji="🕊️" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🕊️</button>
+                <button type="button" data-emoji="🌈" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">🌈</button>
+                <button type="button" data-emoji="😊" class="emoji-btn h-6 rounded hover:bg-slate-800 text-sm cursor-pointer">😊</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="subtitleSourceInput" class="block text-xs font-medium text-slate-300 mb-1">Scripture / Occasion Tag</label>
+              <input id="subtitleSourceInput" type="text" maxlength="44" value="श्रीरामचरितमानस • मंगलकामना"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="senderNameInput" class="block text-xs font-medium text-slate-300 mb-1">Sent By / Sender's Name</label>
+              <input id="senderNameInput" type="text" maxlength="40" value="Sent By — आपका परिवार" placeholder="Sent By: Your Name / Family"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="advanceDaysSelect" class="block text-xs font-medium text-slate-300 mb-1">Send in Advance / Date</label>
+              <select id="advanceDaysSelect" title="Schedule card for today or advance days" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="0">Today (Live Date)</option>
+                <option value="1">+1 Day (Tomorrow)</option>
+                <option value="2">+2 Days Ahead</option>
+                <option value="3">+3 Days Ahead</option>
+                <option value="7">+7 Days (1 Week)</option>
+                <option value="15">+15 Days Ahead</option>
+                <option value="custom">Pick Exact Future Date...</option>
+              </select>
+            </div>
+            <div>
+              <span class="block text-xs font-medium text-slate-300 mb-1">Card Aspect Ratio</span>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+                <button type="button" data-ratio="square" class="ratio-btn py-1.5 px-1.5 rounded-lg text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer">1:1</button>
+                <button type="button" data-ratio="story" class="ratio-btn py-1.5 px-1.5 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white cursor-pointer">9:16</button>
+                <button type="button" data-ratio="landscape" class="ratio-btn py-1.5 px-1.5 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white cursor-pointer">16:9</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="customAdvanceDateWrap" class="hidden">
+            <input id="customAdvanceDateInput" type="date" aria-label="Pick exact celebration date" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer text-xs text-slate-300">
+            <input id="showDateStampCheck" type="checkbox" checked class="accent-amber-400 rounded" />
+            <span>Show Date Stamp on Card</span>
+          </label>
+        </div>
+
+        <hr class="border-slate-800/80" />
+
+        <!-- SECTION 3: 36 COLORFUL FRAMES, 32 GRID PATTERNS & SEPARATED COLOR CONTROLS -->
+        <div class="space-y-3">
+          <span class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400">
+            3. 36 Frames, 32 Grid Patterns &amp; Dedicated Colors
+          </span>
+
+          <!-- 8 Curated Base Theme Palettes -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-theme="saffron" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-800 border border-amber-400 text-[10px] font-bold text-amber-300 cursor-pointer">Saffron</button>
+            <button type="button" data-theme="indigo" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-sky-300 cursor-pointer">Indigo</button>
+            <button type="button" data-theme="ivory" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-amber-100 cursor-pointer">Ivory</button>
+            <button type="button" data-theme="emerald" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-emerald-300 cursor-pointer">Temple</button>
+            <button type="button" data-theme="rose" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-rose-300 cursor-pointer">Lotus</button>
+            <button type="button" data-theme="royal" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-purple-300 cursor-pointer">Royal</button>
+            <button type="button" data-theme="peacock" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-teal-300 cursor-pointer">Peacock</button>
+            <button type="button" data-theme="sandal" class="theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-orange-200 cursor-pointer">Sandal</button>
+          </div>
+
+          <!-- 36 Colorful Frames Selector -->
+          <div>
+            <label for="frameStyleSelect" class="block text-xs font-medium text-slate-300 mb-1">Colorful Border Frame (36 Designs)</label>
+            <div class="flex items-center gap-1.5">
+              <select id="frameStyleSelect" title="Choose from 36 Colorful Frames" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+              <button id="nextFrameBtn" type="button" title="Cycle to Next Colorful Frame" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-300 cursor-pointer shrink-0">
+                Next ↻
+              </button>
+            </div>
+          </div>
+
+          <!-- 32 Grid Pattern Style -->
+          <div>
+            <label for="patternSelect" class="block text-xs font-medium text-slate-300 mb-1">Background Grid Pattern (32 Designs)</label>
+            <div class="flex items-center gap-1.5">
+              <select id="patternSelect" title="Choose from 32 Background Grid Pattern Styles" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+              <button id="nextGridPatternBtn" type="button" title="Cycle to Next Grid Pattern" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 cursor-pointer shrink-0">
+                Next ↻
+              </button>
+            </div>
+          </div>
+
+          <!-- 24 Gradient Color Overlay Patterns -->
+          <div>
+            <label for="gradientPatternSelect" class="block text-xs font-medium text-slate-300 mb-1">Gradient Color Overlay (24 Designs)</label>
+            <div class="flex items-center gap-1.5">
+              <select id="gradientPatternSelect" title="Choose from 24 Gradient Color Overlays" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+              <button id="nextGradientPatternBtn" type="button" title="Cycle to Next Gradient Overlay" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-300 cursor-pointer shrink-0">
+                Next ↻
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Dedicated Color Controls (Grid Only vs Salutation/Sender vs Message Text vs Border Frame) -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-300">Grid Lines Only</span>
+              <input id="patternColorInput" type="color" value="#f59e0b" aria-label="Background Grid Lines Color Only" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-300">Salutation &amp; Sender</span>
+              <input id="salutationColorInput" type="color" value="#fbbf24" aria-label="Salutation and Sender Text Color" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-300">Main Wish Text</span>
+              <input id="textColorInput" type="color" value="#fffbeb" aria-label="Main Wish Text Color" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-300">Frame Tint</span>
+              <input id="frameTintInput" type="color" value="#fbbf24" aria-label="Frame Tint Accent Color" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-800/80" />
+
+        <!-- SECTION 4: BACKGROUND IMAGE (FADE + ZOOM) & DRAGGABLE BACKGROUND SHAPES -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-purple-400">
+              4. Background Image (Fade/Zoom) &amp; Drag Shapes
+            </span>
+            <button id="clearBgImageBtn" type="button" class="hidden text-[11px] text-rose-400 hover:underline cursor-pointer">Remove BG</button>
+          </div>
+
+          <label class="w-full py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-purple-200 flex items-center justify-center gap-2 cursor-pointer transition">
+            <span>🖼️ Upload Background Image</span>
+            <input id="bgImageUploadInput" type="file" accept="image/*" class="hidden" aria-label="Upload background image" />
+          </label>
+
+          <div id="bgImageControlsWrap" class="hidden grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div>
+              <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                <span>BG Opacity / Fade</span>
+                <span id="bgOpacityVal">35%</span>
+              </div>
+              <input id="bgOpacitySlider" type="range" min="5" max="100" value="35" class="w-full accent-purple-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                <span>BG Zoom</span>
+                <span id="bgZoomVal">100%</span>
+              </div>
+              <input id="bgZoomSlider" type="range" min="60" max="220" value="100" class="w-full accent-purple-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Add Draggable / Resizable Background Shapes -->
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-300">Add Draggable BG Shape:</span>
+              <input id="shapeColorInput" type="color" value="#fbbf24" aria-label="New Shape Color" title="Pick color for draggable shape" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="grid grid-cols-5 gap-1">
+              <button type="button" data-addshape="circle" class="add-shape-btn py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-200 cursor-pointer">● Circle</button>
+              <button type="button" data-addshape="square" class="add-shape-btn py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-200 cursor-pointer">■ Square</button>
+              <button type="button" data-addshape="star" class="add-shape-btn py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-200 cursor-pointer">★ Star</button>
+              <button type="button" data-addshape="hex" class="add-shape-btn py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-200 cursor-pointer">⬡ Hex</button>
+              <button type="button" data-addshape="lotus" class="add-shape-btn py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-200 cursor-pointer">✿ Mandala</button>
+            </div>
+            <div id="activeShapeEditor" class="hidden pt-1 border-t border-slate-800 flex items-center justify-between gap-2 text-[10px]">
+              <span class="text-amber-300 shrink-0">Drag on card • Size:</span>
+              <input id="selectedShapeSizeSlider" type="range" min="40" max="360" value="130" class="flex-1 accent-amber-400 cursor-pointer" />
+              <button id="deleteSelectedShapeBtn" type="button" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 cursor-pointer">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-800/80" />
+
+        <!-- SECTION 5: HONOREE & SENDER PHOTOS (FRAME SIZE SLIDER + ZOOM + PAN + SHAPES) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-sky-400">
+              5. Honoree &amp; Sender Photos (Resizable Frame + Zoom)
+            </span>
+            <button id="clearPhotosBtn" type="button" class="hidden text-[11px] text-rose-400 hover:underline cursor-pointer">Clear Photos</button>
+          </div>
+
+          <!-- Honoree / Presented-To Photo Upload + Frame Size + Zoom/Pan -->
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer">
+                🎁 Honoree Photo (Top)
+                <input id="photoUploadInput" type="file" accept="image/*" class="hidden" aria-label="Upload honoree photo" />
+              </label>
+              <select id="receiverShapeSelect" aria-label="Honoree Photo Frame Shape" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-amber-200">
+                <option value="circle">Circle Frame</option>
+                <option value="roundedsquare">Rounded Square</option>
+                <option value="rectangle">Rectangle Portrait</option>
+                <option value="star">Star Frame</option>
+                <option value="hexagon">Hexagon Frame</option>
+              </select>
+            </div>
+            <div id="receiverPhotoAdjustWrap" class="hidden space-y-2 pt-1">
+              <div>
+                <div class="flex justify-between text-[10px] text-amber-300 mb-0.5">
+                  <span>Honoree Photo Frame Size (Auto-Shifts Text)</span>
+                  <span id="recFrameSizeLabel">82px</span>
+                </div>
+                <input id="recFrameSizeSlider" type="range" min="48" max="155" value="82" class="w-full accent-amber-400 cursor-pointer" />
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] text-slate-400">
+                <div>Zoom <input id="recZoomSlider" type="range" min="60" max="220" value="100" class="w-full accent-sky-400" /></div>
+                <div>Pan X <input id="recPanXSlider" type="range" min="-80" max="80" value="0" class="w-full accent-sky-400" /></div>
+                <div>Pan Y <input id="recPanYSlider" type="range" min="-80" max="80" value="0" class="w-full accent-sky-400" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sender's Photo Upload + Frame Size + Corner + Zoom/Pan -->
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-emerald-300 cursor-pointer">
+                🙋 Sender's Photo (Bottom)
+                <input id="creatorPhotoInput" type="file" accept="image/*" class="hidden" aria-label="Upload sender photo" />
+              </label>
+              <select id="creatorShapeSelect" aria-label="Sender Photo Frame Shape" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-emerald-200">
+                <option value="circle">Circle Frame</option>
+                <option value="roundedsquare">Rounded Square</option>
+                <option value="rectangle">Rectangle Frame</option>
+                <option value="star">Star Frame</option>
+                <option value="hexagon">Hexagon Frame</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-400">Corner:</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-cpos="left" class="cpos-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-semibold cursor-pointer">Left</button>
+                <button type="button" data-cpos="right" class="cpos-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700 font-semibold cursor-pointer">Right</button>
+                <button type="button" data-cpos="both" class="cpos-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700 font-semibold cursor-pointer">Both</button>
+              </div>
+            </div>
+            <div id="creatorPhotoAdjustWrap" class="hidden space-y-2 pt-1">
+              <div>
+                <div class="flex justify-between text-[10px] text-emerald-300 mb-0.5">
+                  <span>Sender Photo Frame Size (Auto-Adjusts Margin)</span>
+                  <span id="creFrameSizeLabel">48px</span>
+                </div>
+                <input id="creFrameSizeSlider" type="range" min="32" max="92" value="48" class="w-full accent-emerald-400 cursor-pointer" />
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] text-slate-400">
+                <div>Zoom <input id="creZoomSlider" type="range" min="60" max="220" value="100" class="w-full accent-emerald-400" /></div>
+                <div>Pan X <input id="crePanXSlider" type="range" min="-80" max="80" value="0" class="w-full accent-emerald-400" /></div>
+                <div>Pan Y <input id="crePanYSlider" type="range" min="-80" max="80" value="0" class="w-full accent-emerald-400" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Export Action Bar -->
+      <div class="p-4 border-t border-slate-800 bg-slate-900 space-y-2.5">
+        <button id="downloadSinglePngBtn" type="button" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:brightness-110 active:scale-[0.99] text-slate-950 font-display font-extrabold text-sm tracking-wide shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>⬇️ Download Card Image (.PNG)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="shareWhatsappModalBtn" type="button" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 border border-emerald-500/30 flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <span>💬 Share + Challenge</span>
+          </button>
+          <button id="batchPackUnlockBtn" type="button" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-amber-500/30 flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <span>📅 3 / 7 / 30-Day Pack</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- LIVE CARD PREVIEW STAGE (FIRST ON MOBILE) -->
+    <main id="previewStage" class="order-1 lg:order-2 flex-1 min-h-[calc(100vh-50px)] p-4 sm:p-8 flex flex-col items-center justify-between relative overflow-hidden">
+      <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[11px] font-semibold text-amber-300">
+            <span>✨ Live High-DPI Card Preview (Drag Shapes Directly on Card)</span>
+          </span>
+          <h2 class="font-display font-extrabold text-lg sm:text-2xl text-white mt-1">
+            Craft &amp; Share Heartfelt Blessing Cards
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="stageNextFrameBtn" type="button" class="px-3 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs font-display font-bold text-emerald-300 transition cursor-pointer">
+            🖼️ Next Frame
+          </button>
+          <button id="stagePickListBtn" type="button" class="px-3 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs font-display font-bold text-sky-300 transition cursor-pointer">
+            📜 Pick List
+          </button>
+          <button id="quickNextWishStageBtn" type="button" class="px-3 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs font-display font-bold text-amber-300 transition cursor-pointer">
+            ↻ Next Wish
+          </button>
+          <button id="stageShareBtn" type="button" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 text-xs font-display font-bold shadow-md transition cursor-pointer">
+            📲 Share
+          </button>
+        </div>
+      </div>
+
+      <!-- High-DPI Live Interactive Canvas Card -->
+      <div class="my-auto flex items-center justify-center w-full py-2">
+        <canvas id="cardPreviewCanvas" class="canvas-shadow rounded-2xl max-w-full max-h-[68vh] w-auto h-auto touch-none"></canvas>
+      </div>
+
+      <footer class="w-full max-w-4xl mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <button id="footerGuideLinkBtn" type="button" class="text-emerald-300 hover:underline font-semibold cursor-pointer">
+          📘 Read &amp; Download Complete Help Manual (.MD)
+        </button>
+        <span>Powered by <a href="https://worldsathi.com" target="_blank" rel="noopener" class="text-amber-400 font-semibold hover:underline">WorldSathi.com</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- FLOATING MOBILE QUICK-JUMP PILL -->
+  <button id="mobileJumpCustomizeBtn" type="button" class="glass-bar lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-slate-900/95 border border-amber-400/50 text-xs font-display font-bold text-amber-300 shadow-2xl flex items-center gap-2 cursor-pointer">
+    <span>✍️</span>
+    <span>Edit Name, Frames &amp; Photos ↓</span>
+  </button>
+
+  <!-- MODAL 1: CATEGORY WISH BROWSER PICKER -->
+  <div id="quoteBrowserModal" class="glass-bar fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[88vh]">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="quoteBrowserTitle" class="font-display font-bold text-base sm:text-lg text-white">Pick Any Ready-Made Short Wish</h3>
+          <p class="text-xs text-slate-400">Click any wish below to apply it immediately onto your card.</p>
+        </div>
+        <button id="closeQuoteBrowserBtn" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div id="quoteBrowserList" class="p-4 overflow-y-auto flex-1 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIRAL SHARE CARD + MULTI-STYLE CHALLENGE CAPTIONS -->
+  <div id="shareModal" class="glass-bar fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-white">Share Your Custom Card &amp; Challenge Friends</h3>
+          <p class="text-xs text-slate-400">Download the PNG image &amp; copy a formatted challenge caption with proper line breaks!</p>
+        </div>
+        <button id="closeShareModalBtn" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-3 flex justify-center">
+          <img id="sharePreviewImg" alt="Greeting Card Preview" class="max-h-[250px] w-auto rounded-xl shadow-lg" />
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="shareCaptionStyleSelect" class="text-xs font-display font-bold text-amber-300">Caption Style (5 Formats):</label>
+            <div class="flex items-center gap-1.5">
+              <select id="shareCaptionStyleSelect" aria-label="Choose Share Caption Style" class="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[11px] text-sky-300">
+                <option value="0">1. Friendly Challenge</option>
+                <option value="1">2. Warm Family Blessing</option>
+                <option value="2">3. Creative Designer Brag</option>
+                <option value="3">4. Festival / Celebration</option>
+                <option value="4">5. Short &amp; Crisp Status</option>
+              </select>
+              <button id="cycleCaptionBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700 cursor-pointer">↻ Next</button>
+            </div>
+          </div>
+          <textarea id="shareCaptionInput" rows="5" title="Share Caption Message" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-wrap focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+        <button id="modalDownloadPngBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-display font-extrabold text-xs cursor-pointer">
+          ⬇️ Download Card (.PNG)
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="copyCaptionBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 cursor-pointer">
+            📋 Copy Message
+          </button>
+          <a id="waShareAnchor" href="#" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-display font-bold text-white">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FRIENDLY WORLD SATHI LEAD UNLOCK -->
+  <div id="batchUnlockModal" class="glass-bar fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-5 sm:p-6 bg-gradient-to-br from-amber-950/80 via-slate-900 to-rose-950/70 border-b border-slate-800 relative">
+        <button id="closeBatchModalBtn" type="button" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-800/80 text-slate-300 text-xs cursor-pointer">✕</button>
+        <span class="inline-block px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[11px] font-semibold text-amber-300 mb-2">
+          🤝 From Your Digital Sathi — 100% Free
+        </span>
+        <h3 id="unlockModalHeading" class="font-display font-extrabold text-xl text-white">Your Custom Card Is Ready!</h3>
+        <p id="unlockModalSubtext" class="text-xs text-slate-300 mt-1">Share where your Sathi can send free card packs &amp; updates—you only enter this once!</p>
+      </div>
+
+      <form id="batchLeadForm" class="p-5 space-y-3.5">
+        <div id="batchPackSelectorWrap">
+          <label for="batchDaysSelect" class="block text-xs font-semibold text-slate-200 mb-1">Choose Multi-Day Pack Size</label>
+          <select id="batchDaysSelect" title="Select Batch Pack Days" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="3">3-Day Pack (3 Dated Cards)</option>
+            <option value="7" selected>7-Day Weekly Pack (7 Dated Cards)</option>
+            <option value="30">30-Day Monthly Pack (30 Dated Cards)</option>
+          </select>
+        </div>
+
+        <div id="leadFieldsBlock" class="space-y-3">
+          <div>
+            <label for="leadNameInp" class="block text-xs font-semibold text-slate-200 mb-1">Your Name <span class="text-rose-400">*</span></label>
+            <input id="leadNameInp" type="text" required minlength="2" maxlength="60" placeholder="e.g., Aarav Sharma"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="leadEmailInp" class="block text-xs font-semibold text-slate-200 mb-1">Email Address <span class="text-rose-400">*</span></label>
+            <input id="leadEmailInp" type="email" required maxlength="100" placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="leadPhoneInp" class="block text-xs font-semibold text-slate-200 mb-1">WhatsApp / Mobile <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <input id="leadPhoneInp" type="tel" maxlength="20" placeholder="+91 98765 43210"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <p id="batchPhoneErr" class="hidden text-[11px] text-rose-400 mt-1"></p>
+          </div>
+        </div>
+
+        <div id="alreadyUnlockedBanner" class="hidden p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-200">
+          <span id="unlockedUserLabel">Unlocked! Ready to download.</span>
+          <button id="resetUnlockUserBtn" type="button" class="text-[11px] underline text-amber-300 cursor-pointer shrink-0">Switch User</button>
+        </div>
+
+        <button id="generateBatchSubmitBtn" type="submit" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-slate-950 font-display font-extrabold text-sm shadow-lg cursor-pointer">
+          Unlock &amp; Download Now ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CROWDSOURCED CSV TEMPLATE, VALIDATION & GOOGLE SHEET SYNC -->
+  <div id="sheetConfigModal" class="glass-bar fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-white">Crowdsourced Quote CSV &amp; Google Sheet Sync</h3>
+          <p class="text-xs text-slate-400">Download the 5-quote CSV format, upload yours for immediate use &amp; admin library review.</p>
+        </div>
+        <button id="closeSheetConfigBtn" type="button" class="p-2 rounded-xl bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+          <strong class="text-amber-300 block">Step 1: Download Sample CSV (5 Quotes) &amp; Upload Your Own</strong>
+          <p class="text-slate-300 leading-relaxed">
+            Required columns: <code>Category, Hindi_Wish, English_Wish, Source_Tag</code>. Once validated and uploaded, your quotes appear immediately in your session dropdown and are backed up to the Admin Review sheet so approved quotes benefit the entire community!
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="modalDownloadCsvBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold cursor-pointer">
+              📥 Download Sample CSV (5 Quotes)
+            </button>
+            <label class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold cursor-pointer">
+              📂 Validate &amp; Upload CSV
+              <input id="modalImportCsvInput" type="file" accept=".csv" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+          <strong class="text-sky-300 block">Step 2: Connect Google Apps Script Web App URL</strong>
+          <label for="webhookUrlInput" class="block text-slate-300">Apps Script Web App URL (<code>/exec</code>)</label>
+          <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-emerald-300 font-mono focus:outline-none focus:border-amber-400" />
+          <div class="flex justify-end pt-1">
+            <button id="saveWebhookUrlBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold cursor-pointer">
+              Save &amp; Sync Approved Quotes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: COMPLETE HELP GUIDE & DOWNLOADABLE .MD MANUAL -->
+  <div id="helpGuideModal" class="glass-bar fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-1">
+            Complete Help Manual &amp; Playbook
+          </span>
+          <h3 class="font-display font-bold text-lg text-white">Sanskriti &amp; Wishes Card Studio — Help &amp; User Guide</h3>
+          <p class="text-xs text-slate-400">Read the complete guide below or download the formatted Markdown (.MD) manual.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="downloadGuideMdBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 hover:brightness-110 text-slate-950 font-display font-bold text-xs cursor-pointer">
+            ⬇️ Download Help Manual (.MD)
+          </button>
+          <button id="closeHelpGuideBtn" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <section class="space-y-1.5">
+          <h4 class="font-display font-bold text-base text-white">1. Introduction — What Is Sanskriti &amp; Wishes Card Studio?</h4>
+          <p><strong>Sanskriti &amp; Wishes Card Studio</strong> is an all-in-one multilingual greeting &amp; wisdom card studio built by <strong>World Sathi</strong>. It empowers families, creators, educators, spiritual communities, and businesses to design studio-grade cards in <strong>Hindi, English, Bilingual (Hindi + English), and any regional language</strong>—complete with 36 colorful frames, 32 cultural grid patterns, 24 gradient overlays, resizable Honoree &amp; Sender portraits, and 1-to-30 day batch packs.</p>
+        </section>
+        <section class="space-y-1.5">
+          <h4 class="font-display font-bold text-base text-white">2. Key Features &amp; Creative Controls</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Crowdsourced CSV Quote Library:</strong> Download the 5-quote sample CSV, add your own categories and messages, and upload it back. Validated quotes unlock immediately in your session dropdown and submit to the Admin Review queue so approved wishes enrich the public library.</li>
+            <li><strong>Independent Color Controls:</strong> Customize <em>Grid Lines Only</em>, <em>Salutation &amp; Sender</em>, <em>Main Wish Text</em>, and <em>Frame Tint</em> independently without accidental overrides.</li>
+            <li><strong>Resizable Honoree &amp; Sender Portraits:</strong> Frame both the Honoree ("Presented To") photo at the top and the Sender's photo at the bottom corners in 5 shapes (Circle, Rounded Square, Rectangle, Star, Hexagon) with dedicated <strong>Frame Size Sliders</strong> that automatically reflow surrounding text.</li>
+            <li><strong>36 Frames, 32 Grids, 24 Gradients &amp; 20 Emojis:</strong> Mix and match ornamental borders, background grids, fade/zoom background images, draggable canvas shapes, and 20 expressive emojis.</li>
+          </ul>
+        </section>
+        <section class="space-y-1.5">
+          <h4 class="font-display font-bold text-base text-white">3. Step-by-Step How-To Process</h4>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Choose a category from the dropdown or upload a validated <code>.csv</code> file with your custom wishes.</li>
+            <li>Select your language mode (<code>Hindi + Eng</code>, <code>हिन्दी</code>, <code>English</code>, or <code>Regional Paste</code>) and enter your Salutation, Honoree Name, and Sent By signature.</li>
+            <li>Optionally upload the Honoree photo and Sender's photo, pick their frame shapes, and adjust their <strong>Frame Size</strong> &amp; Zoom sliders.</li>
+            <li>Pick your favorite Frame (36 styles), Grid Pattern (32 styles), Gradient Overlay (24 styles), and Date Stamp (Today or +1 to +15 days ahead).</li>
+            <li>Download your high-DPI <code>.PNG</code> card, generate a 3/7/30-day batch pack, or share directly on WhatsApp with formatted challenge captions.</li>
+          </ol>
+        </section>
+        <section class="space-y-1.5">
+          <h4 class="font-display font-bold text-base text-white">4. Use Cases &amp; FAQ</h4>
+          <p><strong>Use Cases:</strong> Daily WhatsApp Status &amp; Facebook Suvichar posts, personalized Birthday &amp; Anniversary cards with family photos, festival greetings, school/coaching morning thoughts, and client appreciation notes.</p>
+          <p><strong>FAQ — Why do uploaded CSV quotes go to Admin Review first?</strong> So your custom categories work immediately in your own browser session while keeping the shared public dropdown clean, verified, and high-quality for everyone.</p>
+        </section>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
+        <span class="text-xs text-slate-400">Download the full Markdown manual with FAQ, CSV schema &amp; admin guide.</span>
+        <button id="bottomDownloadGuideBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-xs font-display font-bold text-slate-950 cursor-pointer">
+          Download Complete Help Manual (.MD)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-400/40 text-xs font-semibold text-amber-300 shadow-xl">
+    Ready!
+  </div>
+
+  <script>
+    const DEFAULT_WEBAPP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE';
+    const WEBHOOK_STORAGE_KEY = 'worldsathi_wishes_webapp_url_v1';
+    const WISHES_UNLOCK_KEY = 'worldsathi_wishes_unlocked_v1';
+
+    function getActiveWebAppUrl() {
+      try {
+        const saved = localStorage.getItem(WEBHOOK_STORAGE_KEY);
+        if (saved && saved.startsWith('https://')) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_WEBAPP_URL;
+    }
+
+    const CATEGORY_DISPLAY_NAMES = {
+      ramayana: '🏹 Ramayana Wisdom',
+      gita: '🪷 Bhagavad Gita',
+      vedic: '🕉️ Vedic & Subhashita',
+      morning: '🌞 Morning Gratitude',
+      birthday: '🎂 Birthday Wishes',
+      anniversary: '💐 Anniversary Wishes'
+    };
+
+    const BUILTIN_QUOTE_STORE = {
+      ramayana: [
+        { hi: 'परहित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥', en: 'No duty shines brighter than serving others with kindness and grace.', src: 'श्रीरामचरितमानस • मंगलकामना' },
+        { hi: 'जहाँ सुमति तहँ संपति नाना। जहाँ कुमति तहँ बिपति निदाना॥', en: 'Where wisdom and harmony dwell, every blessing naturally follows.', src: 'श्रीरामचरितमानस • सुविचार' },
+        { hi: 'धीरज धर्म मित्र अरु नारी। आपद काल परखिए चारी॥', en: 'Patience, truth, and loyal friendship are life’s truest treasures.', src: 'रामायण अमृत • सुभाषित' },
+        { hi: 'प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥', en: 'Begin every noble task with a pure heart and divine remembrance.', src: 'सुंदरकांड • शुभ आरंभ' },
+        { hi: 'मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥', en: 'May auspicious joy fill your home and dispel every worry today.', src: 'श्रीरामचरितमानस • मंगलकामना' }
+      ],
+      gita: [
+        { hi: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।', en: 'Give your finest effort with a peaceful heart; let grace shape the fruit.', src: 'श्रीमद्भगवद्गीता २.४७' },
+        { hi: 'योगः कर्मसु कौशलम् — शांत मन से किया गया श्रेष्ठ कर्म ही योग है।', en: 'Excellence and poise in every action is the true spirit of Yoga.', src: 'श्रीमद्भगवद्गीता २.५०' },
+        { hi: 'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।', en: 'Lift yourself upward with courage; never let doubt pull you down.', src: 'श्रीमद्भगवद्गीता ६.५' },
+        { hi: 'समत्वं योग उच्यते — सुख-दुःख में समभाव ही योग है।', en: 'Inner steadiness through calm and storm is enduring strength.', src: 'श्रीमद्भगवद्गीता २.४८' },
+        { hi: 'प्रसादे सर्वदुःखानां हानिरस्योपजायते।', en: 'In a peaceful and grateful heart, every sorrow naturally dissolves.', src: 'श्रीमद्भगवद्गीता २.६५' }
+      ],
+      vedic: [
+        { hi: 'सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।', en: 'May all be blessed with joy, good health, and serene peace.', src: 'वैदिक शांति मंत्र' },
+        { hi: 'तमसो मा ज्योतिर्गमय — अंधकार से प्रकाश की ओर बढ़ें।', en: 'May every new dawn lead your life from shadow into radiant light.', src: 'बृहदारण्यक उपनिषद्' },
+        { hi: 'वसुधैव कुटुम्बकम् — संपूर्ण विश्व ही एक सुंदर परिवार है।', en: 'The whole world is one family bound by kindness and shared humanity.', src: 'महोपनिषद्' },
+        { hi: 'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।', en: 'Great goals are achieved through dedicated effort, not mere wishes.', src: 'पंचतंत्र • सुभाषित' },
+        { hi: 'आ नो भद्राः क्रतवो यन्तु विश्वतः।', en: 'May noble and uplifting thoughts come to us from every direction.', src: 'ऋग्वेद १.८९.१' }
+      ],
+      morning: [
+        { hi: 'नई सुबह की पहली किरण आपके जीवन में सुख, शांति और नई ऊर्जा लाए। 🌞', en: 'May today’s sunrise bring fresh energy, gratitude, and quiet joy.', src: 'सुप्रभात मंगलकामना' },
+        { hi: 'मुस्कुराहट और कृतज्ञता के साथ शुरू हुआ हर दिन एक सुंदर उपहार है। 🌸', en: 'Every morning greeted with gratitude becomes a gentle blessing.', src: 'प्रातः वंदन' },
+        { hi: 'आज का दिन आपके हर अच्छे संकल्प को पूरा करने वाला बने। शुभ प्रभात! ✨', en: 'May today bring steady progress and bright moments to your day.', src: 'मंगल प्रभात' },
+        { hi: 'सकारात्मक सोच और शांत मुस्कान के साथ आज के दिन का स्वागत करें। ☀️', en: 'Welcome today with positive thoughts and a warm, peaceful smile.', src: 'शुभ प्रभात' },
+        { hi: 'नई उमंग, नया उत्साह और ढेर सारी शुभकामनाओं के साथ शुभ प्रभात! 🌸', en: 'Sending fresh enthusiasm, bright energy, and warm wishes this morning!', src: 'सुप्रभात' }
+      ],
+      birthday: [
+        { hi: 'जन्मदिन की हार्दिक शुभकामनाएं! ईश्वर आपको उत्तम स्वास्थ्य, दीर्घायु और अपार खुशियां प्रदान करें। 🎂', en: 'Wishing you vibrant health, endless laughter, and a year of bright milestones!', src: 'जन्मदिन मंगलकामना' },
+        { hi: 'आपका आने वाला हर दिन नई सफलताओं और मधुर मुस्कान से भरा रहे। जन्मदिन मुबारक! ✨', en: 'May every chapter ahead bloom with joy, purpose, and cherished moments.', src: 'Warm Birthday Blessings' },
+        { hi: 'सूरज की तरह चमकते रहें और फूलों की तरह सदा मुस्कुराते रहें। जन्मदिन की बधाई! 🌞', en: 'Keep shining like the sun and smiling like blossoms—Happy Birthday!', src: 'जन्मदिन शुभकामना' },
+        { hi: 'ज्ञान, यश, वैभव और उत्तम स्वास्थ्य के आशीर्वाद सहित जन्मदिन की शुभकामनाएं! 🪷', en: 'Blessed birthday wishes for wisdom, honor, prosperity, and great health!', src: 'वैदिक जन्मदिन आशीर्वाद' },
+        { hi: 'दिल से दुआ है कि आपका हर दिन आज की तरह खास और खुशनुमा रहे! 💐', en: 'Wishing from the heart that every day shines as brightly as today!', src: 'हार्दिक शुभकामनाएं' }
+      ],
+      anniversary: [
+        { hi: 'वैवाहिक वर्षगांठ की अनंत शुभकामनाएं! आपका साथ यूं ही प्रेम, विश्वास और खुशियों से महकता रहे। 💐', en: 'Celebrating another beautiful year of togetherness, trust, and shared joy!', src: 'वैवाहिक वर्षगांठ शुभकामना' },
+        { hi: 'ईश्वर आप दोनों की जोड़ी को सदा स्नेह, स्वास्थ्य और सुख-समृद्धि का आशीर्वाद दें। ❤️', en: 'May your bond grow deeper and brighter with every passing season.', src: 'Anniversary Blessings' },
+        { hi: 'सालगिरह की हार्दिक बधाई! हर कदम पर साथ और समझ की यह डोर सदा मजबूत रहे। ✨', en: 'Happy Anniversary! Wishing you continued harmony, laughter, and grace.', src: 'शुभ वैवाहिक वर्षगांठ' },
+        { hi: 'सात जन्मों तक यूं ही बना रहे आपका प्यारा साथ। वैवाहिक वर्षगांठ की बधाई! 🪔', en: 'May your wonderful partnership continue to blossom for decades to come!', src: 'मंगल वर्षगांठ' },
+        { hi: 'हार्दिक स्नेह और मंगलकामनाओं सहित शादी की सालगिरह की बहुत-बहुत बधाई! 💐', en: 'Sending warmest affection and heartfelt congratulations on your anniversary!', src: 'वैवाहिक वर्षगांठ' }
+      ]
+    };
+
+    const CARD_THEMES = {
+      saffron: { bg1: '#2a1205', bg2: '#120804', text: '#fffbeb', accent: '#fbbf24', muted: '#fde68a', pattern: '#f59e0b' },
+      indigo:  { bg1: '#171a3b', bg2: '#090b1a', text: '#f8fafc', accent: '#38bdf8', muted: '#cbd5e1', pattern: '#6366f1' },
+      ivory:   { bg1: '#fffbeb', bg2: '#fef3c7', text: '#291506', accent: '#b45309', muted: '#78350f', pattern: '#d97706' },
+      emerald: { bg1: '#052e22', bg2: '#021711', text: '#ecfdf5', accent: '#34d399', muted: '#a7f3d0', pattern: '#10b981' },
+      rose:    { bg1: '#310b1c', bg2: '#14040b', text: '#fff1f2', accent: '#fb7185', muted: '#fecdd3', pattern: '#f43f5e' },
+      royal:   { bg1: '#240b36', bg2: '#0f0518', text: '#faf5ff', accent: '#c084fc', muted: '#e9d5ff', pattern: '#a855f7' },
+      peacock: { bg1: '#06283d', bg2: '#03131f', text: '#f0fdfa', accent: '#2dd4bf', muted: '#99f6e4', pattern: '#14b8a6' },
+      sandal:  { bg1: '#fdf4e7', bg2: '#f5e2c8', text: '#3b1d08', accent: '#c2410c', muted: '#7c2d12', pattern: '#ea580c' }
+    };
+
+    const FONT_COMBOS = {
+      classic:   { head: '"Playfair Display", "Noto Sans Devanagari", serif', body: '"Playfair Display", "Noto Sans Devanagari", serif' },
+      modern:    { head: '"Space Grotesk", "Noto Sans Devanagari", sans-serif', body: '"Inter", "Noto Sans Devanagari", sans-serif' },
+      heritage:  { head: '"Cinzel", "Tiro Devanagari Hindi", serif', body: '"Tiro Devanagari Hindi", "Lora", serif' },
+      poetic:    { head: '"Rozha One", "Playfair Display", serif', body: '"Lora", "Noto Sans Devanagari", serif' },
+      editorial: { head: '"Poppins", "Noto Sans Devanagari", sans-serif', body: '"Playfair Display", "Noto Sans Devanagari", serif' }
+    };
+
+    // 36 Colorful Ornamental Frame Styles
+    const FRAME_STYLES = [
+      { id: 'royal-double', name: '01. Royal Double Gold Line', c1: '#fbbf24', c2: '#f97316', style: 'double' },
+      { id: 'lotus-corner', name: '02. Sacred Lotus Medallions', c1: '#fb7185', c2: '#fbbf24', style: 'corners-circle' },
+      { id: 'temple-arch', name: '03. Temple Palace Arch', c1: '#f59e0b', c2: '#ef4444', style: 'arch' },
+      { id: 'peacock-halo', name: '04. Peacock Teal & Gold', c1: '#2dd4bf', c2: '#fbbf24', style: 'double' },
+      { id: 'diamond-lace', name: '05. Diamond Corner Lattice', c1: '#38bdf8', c2: '#818cf8', style: 'corners-diamond' },
+      { id: 'marigold-fest', name: '06. Marigold Festive Ribbon', c1: '#fb923c', c2: '#facc15', style: 'thick-band' },
+      { id: 'emerald-pillar', name: '07. Emerald Temple Pillars', c1: '#34d399', c2: '#10b981', style: 'pillars' },
+      { id: 'crimson-sindoor', name: '08. Crimson & Gold Border', c1: '#f43f5e', c2: '#fde047', style: 'double' },
+      { id: 'starlight-crest', name: '09. Starlight Corner Stars', c1: '#c084fc', c2: '#38bdf8', style: 'corners-star' },
+      { id: 'scallop-lace', name: '10. Scalloped Silk Lace', c1: '#f472b6', c2: '#fbbf24', style: 'scallop' },
+      { id: 'saffron-triple', name: '11. Saffron Triple Hairline', c1: '#f97316', c2: '#fef08a', style: 'triple' },
+      { id: 'indigo-zen', name: '12. Midnight Indigo Bracket', c1: '#60a5fa', c2: '#a78bfa', style: 'brackets' },
+      { id: 'antique-brass', name: '13. Antique Brass Bevel', c1: '#d97706', c2: '#fef3c7', style: 'thick-band' },
+      { id: 'rose-petal', name: '14. Rose Petal Garland', c1: '#fb7185', c2: '#fda4af', style: 'scallop' },
+      { id: 'sunburst-frame', name: '15. Sunburst Corner Rays', c1: '#facc15', c2: '#fb923c', style: 'corners-star' },
+      { id: 'jade-imperial', name: '16. Imperial Jade & Pearl', c1: '#14b8a6', c2: '#f8fafc', style: 'double' },
+      { id: 'magenta-utsav', name: '17. Magenta Utsav Border', c1: '#e879f9', c2: '#fbbf24', style: 'triple' },
+      { id: 'mughal-dome', name: '18. Mughal Mihrab Arch', c1: '#fbbf24', c2: '#34d399', style: 'arch' },
+      { id: 'minimal-gold', name: '19. Minimalist Fine Gold', c1: '#fde68a', c2: '#f59e0b', style: 'single' },
+      { id: 'royal-violet', name: '20. Royal Violet & Gold', c1: '#a855f7', c2: '#fbbf24', style: 'corners-diamond' },
+      { id: 'copper-diya', name: '21. Warm Copper Diya Glow', c1: '#ea580c', c2: '#fed7aa', style: 'double' },
+      { id: 'sky-serenity', name: '22. Sky Serenity Corners', c1: '#38bdf8', c2: '#bae6fd', style: 'brackets' },
+      { id: 'ruby-velvet', name: '23. Ruby Velvet Band', c1: '#e11d48', c2: '#fecdd3', style: 'thick-band' },
+      { id: 'sandalwood-art', name: '24. Sandalwood Temple Frame', c1: '#b45309', c2: '#d97706', style: 'pillars' },
+      { id: 'aurora-prism', name: '25. Aurora Dual Gradient', c1: '#34d399', c2: '#38bdf8', style: 'double' },
+      { id: 'tulsi-leaf', name: '26. Sacred Tulsi Green', c1: '#22c55e', c2: '#bef264', style: 'corners-circle' },
+      { id: 'silver-filigree', name: '27. Sterling Silver Filigree', c1: '#e2e8f0', c2: '#94a3b8', style: 'triple' },
+      { id: 'coral-blossom', name: '28. Coral Blossom Scallop', c1: '#ff6b6b', c2: '#ffd166', style: 'scallop' },
+      { id: 'vedic-chakra', name: '29. Vedic Chakra Corners', c1: '#f59e0b', c2: '#38bdf8', style: 'corners-star' },
+      { id: 'lavender-mist', name: '30. Lavender Mist Bracket', c1: '#c4b5fd', c2: '#f472b6', style: 'brackets' },
+      { id: 'turmeric-haldi', name: '31. Auspicious Haldi Gold', c1: '#eab308', c2: '#f97316', style: 'thick-band' },
+      { id: 'temple-toran', name: '32. Festive Toran Festoon', c1: '#fb923c', c2: '#22c55e', style: 'scallop' },
+      { id: 'champagne-crest', name: '33. Champagne Wedding Crest', c1: '#fef08a', c2: '#f472b6', style: 'corners-diamond' },
+      { id: 'banyan-pillars', name: '34. Heritage Banyan Pillars', c1: '#10b981', c2: '#fbbf24', style: 'pillars' },
+      { id: 'celestial-halo', name: '35. Celestial Triple Halo', c1: '#38bdf8', c2: '#f43f5e', style: 'triple' },
+      { id: 'clean-modern', name: '36. Clean Edge-to-Edge', c1: '#fbbf24', c2: '#fbbf24', style: 'none' }
+    ];
+
+    // 32 Background Grid Pattern Styles
+    const GRID_PATTERNS = [
+      { id: 'mandala', name: '01. Sacred Mandala Rings' },
+      { id: 'yantra', name: '02. Geometric Yantra Lattice' },
+      { id: 'arch', name: '03. Royal Palace Arch Grid' },
+      { id: 'lotus', name: '04. Floral Lotus Corners' },
+      { id: 'minimal', name: '05. Classic Square Graph' },
+      { id: 'diamond', name: '06. Diamond Trellis (Jali)' },
+      { id: 'hex', name: '07. Honeycomb Hexagon Grid' },
+      { id: 'waves', name: '08. Sacred River Waves' },
+      { id: 'sunrays', name: '09. Sunrise Radiating Rays' },
+      { id: 'stars', name: '10. Celestial Nakshatra Dots' },
+      { id: 'chevrons', name: '11. Festive Chevron Zigzag' },
+      { id: 'concentric-sq', name: '12. Concentric Vastu Squares' },
+      { id: 'diya-mesh', name: '13. Diya Flame Tessellation' },
+      { id: 'moroccan', name: '14. Star & Cross Tile Grid' },
+      { id: 'diagonal', name: '15. Diagonal Silk Weave' },
+      { id: 'crosshatch', name: '16. Fine Linen Crosshatch' },
+      { id: 'circles-pack', name: '17. Flower of Life Circles' },
+      { id: 'triangles', name: '18. Sri Meru Triangle Grid' },
+      { id: 'plus-grid', name: '19. Sacred Plus (+) Matrix' },
+      { id: 'spiral', name: '20. Golden Spiral Vortex' },
+      { id: 'arch-rows', name: '21. Scalloped Temple Arches' },
+      { id: 'polka-rings', name: '22. Festive Rangoli Dots' },
+      { id: 'octagon', name: '23. Ashtalakshmi Octagons' },
+      { id: 'brick-weave', name: '24. Heritage Brick Lattice' },
+      { id: 'bordered-rays', name: '25. Corner Sunburst Fan' },
+      { id: 'kalash-dots', name: '26. Auspicious Kalash Matrix' },
+      { id: 'peacock-fan', name: '27. Peacock Feather Arcs' },
+      { id: 'rudraksha-chain', name: '28. Sacred Mala Bead Grid' },
+      { id: 'temple-steps', name: '29. Ghats & Temple Steps' },
+      { id: 'starburst-tile', name: '30. 8-Pointed Starburst Tile' },
+      { id: 'bamboo-weave', name: '31. Handloom Bamboo Weave' },
+      { id: 'none', name: '32. Clean Solid (No Grid)' }
+    ];
+
+    // 24 Gradient Color Overlay Patterns
+    const GRADIENT_PATTERNS = [
+      { id: 'none', name: '01. None (Pure Base Theme)' },
+      { id: 'saffron-sunset', name: '02. Saffron & Crimson Glow', c1: 'rgba(245,158,11,0.28)', c2: 'rgba(225,29,72,0.24)', type: 'diagonal' },
+      { id: 'royal-aurora', name: '03. Royal Indigo & Teal', c1: 'rgba(56,189,248,0.26)', c2: 'rgba(168,85,247,0.25)', type: 'radial' },
+      { id: 'golden-halo', name: '04. Center Golden Halo', c1: 'rgba(251,191,36,0.34)', c2: 'rgba(0,0,0,0)', type: 'halo' },
+      { id: 'lotus-dawn', name: '05. Rose Lotus & Amber', c1: 'rgba(244,63,94,0.28)', c2: 'rgba(251,191,36,0.22)', type: 'diagonal' },
+      { id: 'emerald-mist', name: '06. Temple Emerald & Gold', c1: 'rgba(16,185,129,0.28)', c2: 'rgba(245,158,11,0.20)', type: 'radial' },
+      { id: 'peacock-shimmer', name: '07. Peacock Cyan & Violet', c1: 'rgba(20,184,166,0.28)', c2: 'rgba(139,92,246,0.25)', type: 'diagonal' },
+      { id: 'haldi-kumkum', name: '08. Haldi Yellow & Kumkum', c1: 'rgba(234,179,8,0.30)', c2: 'rgba(220,38,38,0.26)', type: 'split' },
+      { id: 'celestial-blue', name: '09. Celestial Sky & Silver', c1: 'rgba(14,165,233,0.28)', c2: 'rgba(226,232,240,0.16)', type: 'halo' },
+      { id: 'magenta-fest', name: '10. Festive Magenta & Orange', c1: 'rgba(217,70,239,0.26)', c2: 'rgba(249,115,22,0.26)', type: 'diagonal' },
+      { id: 'forest-jade', name: '11. Deep Jade & Lime', c1: 'rgba(5,150,105,0.28)', c2: 'rgba(163,230,53,0.18)', type: 'radial' },
+      { id: 'velvet-plum', name: '12. Velvet Plum & Rose', c1: 'rgba(126,34,206,0.30)', c2: 'rgba(251,113,133,0.22)', type: 'diagonal' },
+      { id: 'copper-silk', name: '13. Warm Copper & Ivory', c1: 'rgba(234,88,12,0.28)', c2: 'rgba(254,243,199,0.16)', type: 'halo' },
+      { id: 'twilight-duo', name: '14. Twilight Blue & Coral', c1: 'rgba(59,130,246,0.26)', c2: 'rgba(251,113,133,0.24)', type: 'split' },
+      { id: 'prism-stripes', name: '15. Subtle Gold Ribbon Bands', c1: 'rgba(251,191,36,0.18)', c2: 'rgba(249,115,22,0.12)', type: 'bands' },
+      { id: 'ocean-breeze', name: '16. Ocean Teal & Mint', c1: 'rgba(6,182,212,0.26)', c2: 'rgba(52,211,153,0.22)', type: 'diagonal' },
+      { id: 'ruby-flame', name: '17. Ruby & Amber Diya', c1: 'rgba(225,29,72,0.30)', c2: 'rgba(245,158,11,0.24)', type: 'halo' },
+      { id: 'mystic-lavender', name: '18. Mystic Lavender & Sky', c1: 'rgba(167,139,250,0.26)', c2: 'rgba(56,189,248,0.22)', type: 'radial' },
+      { id: 'sandal-gold', name: '19. Sandalwood & Saffron', c1: 'rgba(217,119,6,0.25)', c2: 'rgba(253,224,71,0.18)', type: 'bands' },
+      { id: 'midnight-spark', name: '20. Midnight Vignette Glow', c1: 'rgba(251,191,36,0.22)', c2: 'rgba(2,6,23,0.45)', type: 'halo' },
+      { id: 'marigold-arch', name: '21. Marigold Top & Emerald Base', c1: 'rgba(251,146,60,0.28)', c2: 'rgba(16,185,129,0.22)', type: 'split' },
+      { id: 'rose-champagne', name: '22. Rose Champagne Shimmer', c1: 'rgba(244,114,182,0.26)', c2: 'rgba(254,240,138,0.20)', type: 'radial' },
+      { id: 'turquoise-gold', name: '23. Turquoise & Temple Gold', c1: 'rgba(45,212,191,0.26)', c2: 'rgba(251,191,36,0.24)', type: 'diagonal' },
+      { id: 'royal-burgundy', name: '24. Royal Burgundy Halo', c1: 'rgba(159,18,57,0.32)', c2: 'rgba(251,191,36,0.16)', type: 'halo' }
+    ];
+
+    const cardState = {
+      category: 'ramayana',
+      quoteIdx: 0,
+      langMode: 'bilingual',
+      salutation: 'सादर प्रणाम',
+      recipientName: '',
+      messageBody: '',
+      subtitleSource: 'श्रीरामचरितमानस • मंगलकामना',
+      senderName: 'Sent By — आपका परिवार',
+      fontCombo: 'classic',
+      messageFontSize: 34,
+      themeKey: 'saffron',
+      frameIdx: 0,
+      patternType: 'mandala',
+      gradientPatternId: 'none',
+      // 4 Dedicated Independent Colors
+      patternColor: '#f59e0b',
+      salutationColor: '#fbbf24',
+      textColor: '#fffbeb',
+      frameTintColor: '#fbbf24',
+      aspectRatio: 'square',
+      advanceMode: '0',
+      customAdvanceDate: '',
+      showDateStamp: true,
+      // Background Image + Fade + Zoom
+      bgImg: null,
+      bgOpacity: 0.35,
+      bgZoom: 1,
+      // Honoree Photo + Frame Size + Shape + Zoom/Pan
+      uploadedImg: null,
+      receiverShape: 'circle',
+      recFrameSize: 82,
+      recZoom: 1,
+      recPanX: 0,
+      recPanY: 0,
+      // Sender's Photo + Frame Size + Shape + Corner + Zoom/Pan
+      creatorImg: null,
+      creatorShape: 'circle',
+      creFrameSize: 48,
+      creatorPhotoPos: 'left',
+      creZoom: 1,
+      crePanX: 0,
+      crePanY: 0,
+      // Draggable Background Shapes
+      bgShapes: [],
+      selectedShapeId: null,
+      // Dynamic Categories Store
+      dynamicStore: JSON.parse(JSON.stringify(BUILTIN_QUOTE_STORE))
+    };
+
+    let captionStyleIdx = 0;
+    let pendingUnlockMode = 'single';
+    let draggingShapeId = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    function bindEl(id, evt, fn) {
+      const el = document.getElementById(id);
+      if (el && typeof fn === 'function') el.addEventListener(evt, fn);
+      return el;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2700);
+    }
+
+    function populateSelectOptions() {
+      const frameSel = document.getElementById('frameStyleSelect');
+      if (frameSel) {
+        frameSel.innerHTML = FRAME_STYLES.map((f, i) => `<option value="${i}">${f.name}</option>`).join('');
+      }
+      const patSel = document.getElementById('patternSelect');
+      if (patSel) {
+        patSel.innerHTML = GRID_PATTERNS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      }
+      const gradSel = document.getElementById('gradientPatternSelect');
+      if (gradSel) {
+        gradSel.innerHTML = GRADIENT_PATTERNS.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+      }
+    }
+
+    function refreshCategoryDropdown() {
+      const sel = document.getElementById('dynamicCategorySelect');
+      if (!sel) return;
+      const keys = Object.keys(cardState.dynamicStore);
+      if (!keys.includes(cardState.category) && keys.length > 0) {
+        cardState.category = keys[0];
+      }
+      sel.innerHTML = keys.map(k => {
+        const count = (cardState.dynamicStore[k] || []).length;
+        const label = CATEGORY_DISPLAY_NAMES[k] || `✨ ${k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}`;
+        return `<option value="${k}" ${k === cardState.category ? 'selected' : ''}>${label} (${count})</option>`;
+      }).join('');
+
+      const activePool = getActiveCategoryPool();
+      const badge = document.getElementById('headerListCountBadge');
+      if (badge) badge.textContent = `List (${activePool.length})`;
+    }
+
+    function getActiveCategoryPool() {
+      return cardState.dynamicStore[cardState.category] || cardState.dynamicStore.ramayana || [];
+    }
+
+    function formatQuoteForMode(qObj) {
+      if (!qObj) return '';
+      if (cardState.langMode === 'hindi') return qObj.hi || qObj.en || '';
+      if (cardState.langMode === 'english') return qObj.en || qObj.hi || '';
+      if (cardState.langMode === 'bilingual') {
+        return qObj.hi && qObj.en ? `${qObj.hi}\n${qObj.en}` : (qObj.hi || qObj.en || '');
+      }
+      return cardState.messageBody;
+    }
+
+    function loadCurrentLibraryQuote() {
+      const pool = getActiveCategoryPool();
+      if (pool.length === 0) return;
+      const item = pool[cardState.quoteIdx % pool.length];
+      if (cardState.langMode !== 'regional') {
+        cardState.messageBody = formatQuoteForMode(item);
+      }
+      cardState.subtitleSource = item.src || 'World Sathi Sanskriti';
+
+      const msgBox = document.getElementById('messageBodyInput');
+      const srcBox = document.getElementById('subtitleSourceInput');
+      const statusTxt = document.getElementById('quoteSourceStatusText');
+      if (msgBox) msgBox.value = cardState.messageBody;
+      if (srcBox) srcBox.value = cardState.subtitleSource;
+      if (statusTxt) {
+        statusTxt.textContent = `${pool.length} wishes in "${cardState.category}" • Upload CSV to add more`;
+      }
+      refreshCategoryDropdown();
+      updateCharCount();
+      renderCardToCanvas();
+    }
+
+    function updateCharCount() {
+      const lbl = document.getElementById('charCountLabel');
+      if (lbl) lbl.textContent = `${(cardState.messageBody || '').length}/240`;
+    }
+
+    function getCanvasDimensions() {
+      if (cardState.aspectRatio === 'story') return { w: 720, h: 1280 };
+      if (cardState.aspectRatio === 'landscape') return { w: 1200, h: 675 };
+      return { w: 900, h: 900 };
+    }
+
+    function traceShapePath(ctx, shape, cx, cy, r) {
+      ctx.beginPath();
+      if (shape === 'roundedsquare') {
+        const w = r * 1.9;
+        const rad = r * 0.35;
+        const x = cx - w / 2;
+        const y = cy - w / 2;
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + w, rad);
+        ctx.arcTo(x + w, y + w, x, y + w, rad);
+        ctx.arcTo(x, y + w, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+      } else if (shape === 'rectangle') {
+        const rw = r * 2.25;
+        const rh = r * 1.65;
+        const rad = 16;
+        const x = cx - rw / 2;
+        const y = cy - rh / 2;
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+        ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+        ctx.arcTo(x, y + rh, x, y, rad);
+        ctx.arcTo(x, y, x + rw, y, rad);
+      } else if (shape === 'star') {
+        const spikes = 8;
+        const outerR = r * 1.12;
+        const innerR = r * 0.78;
+        for (let i = 0; i < spikes * 2; i++) {
+          const rad = i % 2 === 0 ? outerR : innerR;
+          const ang = (i * Math.PI) / spikes - Math.PI / 2;
+          const sx = cx + Math.cos(ang) * rad;
+          const sy = cy + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+      } else if (shape === 'hexagon') {
+        for (let i = 0; i < 6; i++) {
+          const ang = (i * Math.PI) / 3 - Math.PI / 6;
+          const hx = cx + Math.cos(ang) * (r * 1.06);
+          const hy = cy + Math.sin(ang) * (r * 1.06);
+          if (i === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+      } else if (shape === 'lotus') {
+        const petals = 12;
+        for (let i = 0; i < petals * 2; i++) {
+          const rad = i % 2 === 0 ? r * 1.1 : r * 0.72;
+          const ang = (i * Math.PI) / petals;
+          const lx = cx + Math.cos(ang) * rad;
+          const ly = cy + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(lx, ly);
+          else ctx.lineTo(lx, ly);
+        }
+      } else {
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      }
+      ctx.closePath();
+    }
+
+    function drawGradientOverlayPattern(ctx, w, h, gradId) {
+      const gp = GRADIENT_PATTERNS.find(g => g.id === gradId);
+      if (!gp || gp.id === 'none') return;
+      ctx.save();
+      if (gp.type === 'diagonal') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, gp.c1);
+        g.addColorStop(1, gp.c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (gp.type === 'radial' || gp.type === 'halo') {
+        const g = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.65);
+        g.addColorStop(0, gp.c1);
+        g.addColorStop(1, gp.c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (gp.type === 'split') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, gp.c1);
+        g.addColorStop(0.5, 'transparent');
+        g.addColorStop(1, gp.c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (gp.type === 'bands') {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, gp.c1);
+        g.addColorStop(0.25, 'transparent');
+        g.addColorStop(0.5, gp.c2);
+        g.addColorStop(0.75, 'transparent');
+        g.addColorStop(1, gp.c1);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.restore();
+    }
+
+    // 32 Background Grid Patterns (Strictly Isolated to Grid Lines Only)
+    function drawGeometricPattern(ctx, w, h, type, gridColor) {
+      if (type === 'none') return;
+      ctx.save();
+      ctx.strokeStyle = gridColor;
+      ctx.fillStyle = gridColor;
+      ctx.globalAlpha = 0.16;
+      ctx.lineWidth = 1.6;
+
+      const cx = w / 2;
+      const cy = h / 2;
+
+      if (type === 'mandala' || type === 'circles-pack') {
+        const step = type === 'circles-pack' ? 48 : 68;
+        for (let r = 70; r <= Math.max(w, h) * 0.65; r += step) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+          const petals = 16;
+          for (let p = 0; p < petals; p++) {
+            const a = (p / petals) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 22, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+      } else if (type === 'yantra' || type === 'moroccan') {
+        const step = 74;
+        for (let x = 0; x <= w + step; x += step) {
+          for (let y = 0; y <= h + step; y += step) {
+            ctx.strokeRect(x - 24, y - 24, 48, 48);
+            ctx.beginPath();
+            ctx.moveTo(x, y - 34); ctx.lineTo(x + 34, y);
+            ctx.lineTo(x, y + 34); ctx.lineTo(x - 34, y);
+            ctx.closePath(); ctx.stroke();
+          }
+        }
+      } else if (type === 'arch' || type === 'arch-rows' || type === 'peacock-fan') {
+        const rows = type === 'arch' ? 1 : 4;
+        for (let r = 0; r < rows; r++) {
+          const yOff = 42 + r * 180;
+          ctx.beginPath();
+          ctx.arc(cx, yOff + 170, (w - 84) / 2, Math.PI, 0);
+          ctx.stroke();
+        }
+      } else if (type === 'lotus' || type === 'polka-rings') {
+        const corners = [[65, 65], [w - 65, 65], [65, h - 65], [w - 65, h - 65]];
+        corners.forEach(([kx, ky]) => {
+          for (let r = 22; r <= 110; r += 22) {
+            ctx.beginPath(); ctx.arc(kx, ky, r, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+      } else if (type === 'diamond' || type === 'diagonal' || type === 'crosshatch' || type === 'bamboo-weave') {
+        const g = 56;
+        for (let i = -h; i < w + h; i += g) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
+          if (type !== 'diagonal') {
+            ctx.beginPath(); ctx.moveTo(i + h, 0); ctx.lineTo(i, h); ctx.stroke();
+          }
+        }
+      } else if (type === 'hex' || type === 'octagon') {
+        const r = 38;
+        const dx = r * 1.732;
+        const dy = r * 1.5;
+        for (let y = 0; y < h + dy; y += dy) {
+          for (let x = 0; x < w + dx; x += dx) {
+            const ox = x + (Math.round(y / dy) % 2 === 0 ? 0 : dx / 2);
+            traceShapePath(ctx, 'hexagon', ox, y, r);
+            ctx.stroke();
+          }
+        }
+      } else if (type === 'waves' || type === 'chevrons' || type === 'temple-steps') {
+        for (let y = 40; y < h; y += 44) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 30) {
+            const dy = type === 'waves' ? Math.sin(x * 0.04) * 14 : ((x / 30) % 2 === 0 ? -12 : 12);
+            if (x === 0) ctx.moveTo(x, y + dy);
+            else ctx.lineTo(x, y + dy);
+          }
+          ctx.stroke();
+        }
+      } else if (type === 'sunrays' || type === 'bordered-rays' || type === 'starburst-tile') {
+        const ox = type === 'bordered-rays' ? 40 : cx;
+        const oy = type === 'bordered-rays' ? 40 : cy;
+        for (let a = 0; a < 360; a += 12) {
+          const rad = (a * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ox + Math.cos(rad) * w * 1.3, oy + Math.sin(rad) * h * 1.3);
+          ctx.stroke();
+        }
+      } else if (type === 'stars' || type === 'plus-grid' || type === 'kalash-dots' || type === 'rudraksha-chain') {
+        for (let x = 45; x < w; x += 55) {
+          for (let y = 45; y < h; y += 55) {
+            if (type === 'stars' || type === 'kalash-dots') {
+              ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x + 6, y); ctx.moveTo(x, y - 6); ctx.lineTo(x, y + 6); ctx.stroke();
+            }
+          }
+        }
+      } else if (type === 'concentric-sq' || type === 'triangles') {
+        for (let s = 80; s < Math.max(w, h); s += 65) {
+          if (type === 'concentric-sq') {
+            ctx.strokeRect(cx - s / 2, cy - s / 2, s, s);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - s * 0.6);
+            ctx.lineTo(cx + s * 0.6, cy + s * 0.45);
+            ctx.lineTo(cx - s * 0.6, cy + s * 0.45);
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+      } else if (type === 'spiral') {
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 16; a += 0.12) {
+          const r = a * 11;
+          const sx = cx + Math.cos(a) * r;
+          const sy = cy + Math.sin(a) * r;
+          if (a === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      } else {
+        const g = 54;
+        for (let x = g; x < w; x += g) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = g; y < h; y += g) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 36 Colorful Ornamental Frame Renderer
+    function drawColorfulFrame(ctx, w, h, frameObj, fallbackColor) {
+      if (!frameObj || frameObj.style === 'none') return;
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, frameObj.c1 || fallbackColor);
+      grad.addColorStop(1, frameObj.c2 || fallbackColor);
+      ctx.strokeStyle = grad;
+      ctx.fillStyle = grad;
+
+      if (frameObj.style === 'thick-band') {
+        ctx.lineWidth = 14;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(32, 32, w - 64, h - 64);
+      } else if (frameObj.style === 'triple') {
+        ctx.lineWidth = 3; ctx.strokeRect(20, 20, w - 40, h - 40);
+        ctx.lineWidth = 1.5; ctx.strokeRect(30, 30, w - 60, h - 60);
+        ctx.lineWidth = 2; ctx.strokeRect(40, 40, w - 80, h - 80);
+      } else if (frameObj.style === 'arch') {
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(24, 24, w - 48, h - 48);
+        ctx.beginPath();
+        ctx.arc(w / 2, 230, (w - 64) / 2, Math.PI, 0);
+        ctx.stroke();
+      } else if (frameObj.style === 'pillars') {
+        ctx.lineWidth = 5;
+        ctx.strokeRect(24, 24, w - 48, h - 48);
+        ctx.fillRect(36, 24, 8, h - 48);
+        ctx.fillRect(w - 44, 24, 8, h - 48);
+      } else if (frameObj.style === 'scallop') {
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(26, 26, w - 52, h - 52);
+        for (let x = 44; x < w - 30; x += 36) {
+          ctx.beginPath(); ctx.arc(x, 26, 12, 0, Math.PI); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, h - 26, 12, Math.PI, Math.PI * 2); ctx.stroke();
+        }
+      } else if (frameObj.style === 'brackets') {
+        const len = 85;
+        ctx.lineWidth = 5;
+        [[24, 24, 1, 1], [w - 24, 24, -1, 1], [24, h - 24, 1, -1], [w - 24, h - 24, -1, -1]].forEach(([bx, by, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(bx + dx * len, by); ctx.lineTo(bx, by); ctx.lineTo(bx, by + dy * len);
+          ctx.stroke();
+        });
+      } else if (frameObj.style.startsWith('corners-')) {
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, w - 52, h - 52);
+        const cornerShape = frameObj.style.replace('corners-', '');
+        const shapeMap = { circle: 'circle', diamond: 'hexagon', star: 'star' };
+        [[34, 34], [w - 34, 34], [34, h - 34], [w - 34, h - 34]].forEach(([cx, cy]) => {
+          traceShapePath(ctx, shapeMap[cornerShape] || 'circle', cx, cy, 18);
+          ctx.fill();
+        });
+      } else {
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(24, 24, w - 48, h - 48);
+        if (frameObj.style === 'double') {
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(35, 35, w - 70, h - 70);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawFramedPhoto(ctx, img, cx, cy, radius, shape, zoom, panX, panY, borderColor) {
+      ctx.save();
+      traceShapePath(ctx, shape, cx, cy, radius);
+      ctx.clip();
+
+      const baseScale = Math.max((radius * 2.3) / img.width, (radius * 2.3) / img.height) * (zoom || 1);
+      const dw = img.width * baseScale;
+      const dh = img.height * baseScale;
+      ctx.drawImage(img, cx - dw / 2 + (panX || 0), cy - dh / 2 + (panY || 0), dw, dh);
+      ctx.restore();
+
+      ctx.save();
+      traceShapePath(ctx, shape, cx, cy, radius + 3);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 3.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split('\n');
+      const lines = [];
+      paragraphs.forEach(para => {
+        const words = para.trim().split(/\s+/);
+        if (!words[0]) return;
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = current + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[i];
+          }
+        }
+        lines.push(current);
+      });
+      return lines;
+    }
+
+    function getScheduledDisplayDate() {
+      if (cardState.advanceMode === 'custom' && cardState.customAdvanceDate) {
+        const parts = cardState.customAdvanceDate.split('-').map(Number);
+        if (parts.length === 3) {
+          const d = new Date(parts[0], parts[1] - 1, parts[2]);
+          return {
+            label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+            tag: 'SPECIAL DATE'
+          };
+        }
+      }
+      const offsetDays = Number(cardState.advanceMode) || 0;
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      return {
+        label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        tag: offsetDays > 0 ? `+${offsetDays}D ADVANCE` : ''
+      };
+    }
+
+    function renderCardToCanvas(customDateText) {
+      const canvas = document.getElementById('cardPreviewCanvas');
+      if (!canvas) return '';
+      const { w, h } = getCanvasDimensions();
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const theme = CARD_THEMES[cardState.themeKey] || CARD_THEMES.saffron;
+      const frameObj = FRAME_STYLES[cardState.frameIdx] || FRAME_STYLES[0];
+      const fonts = FONT_COMBOS[cardState.fontCombo] || FONT_COMBOS.classic;
+
+      // Dedicated Independent Colors (Grid Color NEVER overrides Salutation or Main Text)
+      const gridColor = cardState.patternColor || theme.pattern;
+      const salutationColor = cardState.salutationColor || theme.accent;
+      const mainTextColor = cardState.textColor || theme.text;
+      const frameBorderColor = cardState.frameTintColor || theme.accent;
+
+      // 1. Base Radial Gradient
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+      grad.addColorStop(0, theme.bg1);
+      grad.addColorStop(1, theme.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Optional Uploaded Background Image with Fade & Zoom
+      if (cardState.bgImg) {
+        ctx.save();
+        ctx.globalAlpha = cardState.bgOpacity;
+        const scale = Math.max(w / cardState.bgImg.width, h / cardState.bgImg.height) * cardState.bgZoom;
+        const bw = cardState.bgImg.width * scale;
+        const bh = cardState.bgImg.height * scale;
+        ctx.drawImage(cardState.bgImg, (w - bw) / 2, (h - bh) / 2, bw, bh);
+        ctx.restore();
+      }
+
+      // 3. 24 Gradient Color Overlay Pattern
+      drawGradientOverlayPattern(ctx, w, h, cardState.gradientPatternId);
+
+      // 4. 32 Background Grid Pattern (Uses gridColor ONLY)
+      drawGeometricPattern(ctx, w, h, cardState.patternType, gridColor);
+
+      // 5. Draggable User Background Shapes
+      cardState.bgShapes.forEach(sh => {
+        ctx.save();
+        ctx.fillStyle = sh.color;
+        ctx.strokeStyle = sh.color;
+        ctx.globalAlpha = 0.24;
+        traceShapePath(ctx, sh.type, sh.x, sh.y, sh.size / 2);
+        ctx.fill();
+        ctx.globalAlpha = sh.id === cardState.selectedShapeId ? 0.85 : 0.4;
+        ctx.lineWidth = sh.id === cardState.selectedShapeId ? 3 : 1.5;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 6. 36 Colorful Ornamental Frame
+      drawColorfulFrame(ctx, w, h, frameObj, frameBorderColor);
+
+      // Measure Dynamic Heights so Enlarging Honoree or Sender Photo Auto-Reflows Text Cleanly
+      const cx = w / 2;
+      const hasRecPhoto = Boolean(cardState.uploadedImg);
+      const hasCrePhoto = Boolean(cardState.creatorImg);
+      const recRadius = cardState.recFrameSize || 82;
+      const creRadius = cardState.creFrameSize || 48;
+
+      const bodyFontSize = cardState.messageFontSize || 34;
+      ctx.font = `600 ${bodyFontSize}px ${fonts.body}`;
+      const maxTextW = w - 150;
+      const lines = wrapTextLines(ctx, cardState.messageBody, maxTextW).slice(0, 6);
+      const lineHeight = bodyFontSize * 1.44;
+
+      const sal = (cardState.salutation || '').trim().replace(/[.।]+$/, '');
+      const rec = (cardState.recipientName || '').trim();
+      const greetingLine = sal && rec ? `${sal}, ${rec}` : (sal || rec);
+
+      let totalContentH = 0;
+      if (cardState.showDateStamp) totalContentH += 44;
+      if (hasRecPhoto) totalContentH += (recRadius * 2 + 44);
+      if (greetingLine) totalContentH += 52;
+      totalContentH += lines.length * lineHeight;
+      totalContentH += 46;
+      if (cardState.subtitleSource) totalContentH += 36;
+      if (cardState.senderName) totalContentH += 36;
+
+      const safeTop = cardState.aspectRatio === 'story' ? 105 : 78;
+      const bottomClearance = hasCrePhoto ? (creRadius * 2 + 78) : 76;
+      const safeBottom = h - bottomClearance;
+      const availH = Math.max(120, safeBottom - safeTop);
+
+      let cursorY = (!hasRecPhoto && !hasCrePhoto && totalContentH < availH)
+        ? safeTop + (availH - totalContentH) / 2 + 18
+        : safeTop;
+
+      // Date Stamp Pill
+      if (cardState.showDateStamp) {
+        const sched = getScheduledDisplayDate();
+        const dateStr = customDateText || sched.label;
+        const suffix = !customDateText && sched.tag ? ` • ${sched.tag}` : '';
+        ctx.font = '700 18px Inter, "Noto Sans Devanagari", sans-serif';
+        ctx.fillStyle = theme.muted;
+        ctx.textAlign = 'center';
+        ctx.fillText(`✦  ${dateStr.toUpperCase()}${suffix}  ✦`, cx, cursorY);
+        cursorY += 44;
+      }
+
+      // Honoree Photo at Top (Resizable Frame Size + Shape + Zoom/Pan)
+      if (hasRecPhoto) {
+        const imgCy = cursorY + recRadius;
+        drawFramedPhoto(
+          ctx, cardState.uploadedImg, cx, imgCy, recRadius,
+          cardState.receiverShape, cardState.recZoom, cardState.recPanX, cardState.recPanY, frameBorderColor
+        );
+        cursorY = imgCy + recRadius + 46;
+      }
+
+      // Salutation + Honoree Name Line (Uses salutationColor ONLY)
+      if (greetingLine) {
+        ctx.font = `700 31px ${fonts.head}`;
+        ctx.fillStyle = salutationColor;
+        ctx.textAlign = 'center';
+        ctx.fillText(greetingLine, cx, cursorY);
+        cursorY += 50;
+      }
+
+      // Main Message Body (Uses mainTextColor ONLY)
+      ctx.font = `600 ${bodyFontSize}px ${fonts.body}`;
+      ctx.fillStyle = mainTextColor;
+      ctx.textAlign = 'center';
+      lines.forEach(line => {
+        ctx.fillText(line, cx, cursorY);
+        cursorY += lineHeight;
+      });
+
+      // Ornamental Divider
+      cursorY += 12;
+      ctx.strokeStyle = salutationColor;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 90, cursorY);
+      ctx.lineTo(cx + 90, cursorY);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      cursorY += 34;
+
+      // Subtitle / Scripture Tag
+      if (cardState.subtitleSource) {
+        ctx.font = '600 19px Inter, "Noto Sans Devanagari", sans-serif';
+        ctx.fillStyle = theme.muted;
+        ctx.fillText(cardState.subtitleSource, cx, cursorY);
+        cursorY += 36;
+      }
+
+      // Sender Signature (Uses salutationColor)
+      if (cardState.senderName) {
+        ctx.font = `700 23px ${fonts.head}`;
+        ctx.fillStyle = salutationColor;
+        ctx.fillText(cardState.senderName, cx, Math.min(safeBottom + 10, cursorY + 4));
+      }
+
+      // Subtle Brand Watermark Strip
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.fillStyle = theme.muted;
+      ctx.globalAlpha = 0.72;
+      ctx.fillText('Crafted with ❤️ on WorldSathi.com', cx, h - 40);
+      ctx.globalAlpha = 1;
+
+      // Sender's Photo at Bottom Left / Right / Both (Resizable Frame Size + Shape + Zoom/Pan)
+      if (hasCrePhoto) {
+        const cCy = h - (creRadius + 46);
+        const cMarginX = creRadius + 48;
+        if (cardState.creatorPhotoPos === 'left' || cardState.creatorPhotoPos === 'both') {
+          drawFramedPhoto(
+            ctx, cardState.creatorImg, cMarginX, cCy, creRadius,
+            cardState.creatorShape, cardState.creZoom, cardState.crePanX, cardState.crePanY, frameBorderColor
+          );
+        }
+        if (cardState.creatorPhotoPos === 'right' || cardState.creatorPhotoPos === 'both') {
+          drawFramedPhoto(
+            ctx, cardState.creatorImg, w - cMarginX, cCy, creRadius,
+            cardState.creatorShape, cardState.creZoom, cardState.crePanX, cardState.crePanY, frameBorderColor
+          );
+        }
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
+    // Canvas Pointer Dragging for Background Shapes
+    function getCanvasPointerCoords(e) {
+      const canvas = document.getElementById('cardPreviewCanvas');
+      if (!canvas) return { x: 0, y: 0 };
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    const previewCanvas = document.getElementById('cardPreviewCanvas');
+    if (previewCanvas) {
+      const startDrag = e => {
+        if (cardState.bgShapes.length === 0) return;
+        const pt = getCanvasPointerCoords(e);
+        for (let i = cardState.bgShapes.length - 1; i >= 0; i--) {
+          const sh = cardState.bgShapes[i];
+          if (Math.hypot(pt.x - sh.x, pt.y - sh.y) <= sh.size * 0.65) {
+            draggingShapeId = sh.id;
+            cardState.selectedShapeId = sh.id;
+            dragOffsetX = pt.x - sh.x;
+            dragOffsetY = pt.y - sh.y;
+            const editor = document.getElementById('activeShapeEditor');
+            const slider = document.getElementById('selectedShapeSizeSlider');
+            if (editor) editor.classList.remove('hidden');
+            if (slider) slider.value = sh.size;
+            renderCardToCanvas();
+            break;
+          }
+        }
+      };
+      const moveDrag = e => {
+        if (!draggingShapeId) return;
+        if (e.cancelable) e.preventDefault();
+        const pt = getCanvasPointerCoords(e);
+        const sh = cardState.bgShapes.find(s => s.id === draggingShapeId);
+        if (sh) {
+          sh.x = pt.x - dragOffsetX;
+          sh.y = pt.y - dragOffsetY;
+          renderCardToCanvas();
+        }
+      };
+      const endDrag = () => { draggingShapeId = null; };
+
+      previewCanvas.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+      previewCanvas.addEventListener('touchstart', startDrag, { passive: true });
+      window.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    document.querySelectorAll('.add-shape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const { w, h } = getCanvasDimensions();
+        const colorInp = document.getElementById('shapeColorInput');
+        const newShape = {
+          id: 'sh_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          type: btn.dataset.addshape,
+          x: w * 0.5 + (Math.random() * 140 - 70),
+          y: h * 0.5 + (Math.random() * 140 - 70),
+          size: 140,
+          color: colorInp ? colorInp.value : '#fbbf24'
+        };
+        cardState.bgShapes.push(newShape);
+        cardState.selectedShapeId = newShape.id;
+        const editor = document.getElementById('activeShapeEditor');
+        const slider = document.getElementById('selectedShapeSizeSlider');
+        if (editor) editor.classList.remove('hidden');
+        if (slider) slider.value = 140;
+        renderCardToCanvas();
+        showToast('Shape added! Drag it anywhere on the card.');
+      });
+    });
+
+    bindEl('selectedShapeSizeSlider', 'input', e => {
+      const sh = cardState.bgShapes.find(s => s.id === cardState.selectedShapeId);
+      if (sh) {
+        sh.size = Number(e.target.value);
+        renderCardToCanvas();
+      }
+    });
+
+    bindEl('deleteSelectedShapeBtn', 'click', () => {
+      cardState.bgShapes = cardState.bgShapes.filter(s => s.id !== cardState.selectedShapeId);
+      cardState.selectedShapeId = cardState.bgShapes.length ? cardState.bgShapes[cardState.bgShapes.length - 1].id : null;
+      const editor = document.getElementById('activeShapeEditor');
+      if (editor && !cardState.selectedShapeId) editor.classList.add('hidden');
+      renderCardToCanvas();
+    });
+
+    // Sample CSV Download (5 Sample Quotes) + Strict Validation & Admin Queue Backup
+    function downloadCsvTemplate() {
+      const csvRows = [
+        ['Category', 'Hindi_Wish', 'English_Wish', 'Source_Tag'],
+        ['ramayana', 'परहित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥', 'No duty shines brighter than serving others with kindness.', 'श्रीरामचरितमानस'],
+        ['gita', 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।', 'Give your finest effort with a peaceful heart.', 'श्रीमद्भगवद्गीता २.४७'],
+        ['morning', 'नई सुबह की पहली किरण आपके जीवन में सुख व शांति लाए। 🌞', 'May today’s sunrise bring fresh energy and gratitude.', 'सुप्रभात मंगलकामना'],
+        ['birthday', 'जन्मदिन की हार्दिक शुभकामनाएं! उत्तम स्वास्थ्य व खुशियों की कामना। 🎂', 'Wishing you vibrant health, joy, and bright milestones!', 'जन्मदिन शुभकामना'],
+        ['anniversary', 'वैवाहिक वर्षगांठ की अनंत शुभकामनाएं! प्रेम व विश्वास सदा बना रहे। 💐', 'Celebrating another beautiful year of togetherness and love!', 'वर्षगांठ शुभकामना']
+      ];
+      const csvContent = '\uFEFF' + csvRows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'WorldSathi-Quotes-Sample-Template.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Sample CSV Template (5 sample quotes)!');
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    async function sendUserCsvQuotesForAdminReview(validRows) {
+      const webAppUrl = getActiveWebAppUrl();
+      if (!webAppUrl || webAppUrl.includes('PASTE_YOUR_') || validRows.length === 0) return;
+      let savedUser = {};
+      try { savedUser = JSON.parse(localStorage.getItem(WISHES_UNLOCK_KEY) || '{}'); } catch (e) {}
+      try {
+        const payload = new URLSearchParams({
+          action: 'submitQuotes',
+          contributorName: savedUser.name || 'Studio Visitor',
+          contributorEmail: savedUser.email || '',
+          quotesJson: JSON.stringify(validRows.slice(0, 100)),
+          sourcePage: window.location.href
+        });
+        await fetch(webAppUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString()
+        });
+      } catch (e) {}
+    }
+
+    function handleQuotesFileImport(file) {
+      if (!file) return;
+      const feedbackEl = document.getElementById('csvValidationFeedback');
+      const setFeedback = (msg, ok) => {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = msg;
+        feedbackEl.className = ok
+          ? 'text-[11px] font-medium text-emerald-300'
+          : 'text-[11px] font-medium text-rose-400';
+        feedbackEl.classList.remove('hidden');
+      };
+
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        setFeedback('Invalid file type. Please download and upload a valid .CSV file.', false);
+        showToast('Please upload a .CSV file matching the sample format.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async ev => {
+        const rawText = String(ev.target.result || '').replace(/^\uFEFF/, '');
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) {
+          setFeedback('CSV is empty or missing quote rows. Use the 5-quote CSV template.', false);
+          return;
+        }
+
+        const headerCols = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+        const hasValidHeader = headerCols.length >= 3 && headerCols[0].includes('category') && (headerCols[1].includes('hindi') || headerCols[2].includes('english'));
+        if (!hasValidHeader) {
+          setFeedback('Header mismatch! Required columns: Category, Hindi_Wish, English_Wish, Source_Tag', false);
+          showToast('Invalid CSV columns! Download CSV Format first.');
+          return;
+        }
+
+        const validatedQuotes = [];
+        let firstImportedCat = '';
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          const catRaw = (cols[0] || '').trim().toLowerCase().replace(/[^a-z0-9_\u0900-\u097F]+/g, '_');
+          const hi = (cols[1] || '').trim();
+          const en = (cols[2] || '').trim();
+          const src = (cols[3] || 'Community Contribution').trim();
+          if (catRaw && (hi || en)) {
+            validatedQuotes.push({ category: catRaw, hi, en, src });
+            if (!firstImportedCat) firstImportedCat = catRaw;
+          }
+        }
+
+        if (validatedQuotes.length === 0) {
+          setFeedback('No valid quote rows found. Ensure Category and Hindi or English wish are filled.', false);
+          return;
+        }
+
+        // Load into current user's session dropdown immediately
+        validatedQuotes.forEach(item => {
+          if (!cardState.dynamicStore[item.category]) {
+            cardState.dynamicStore[item.category] = [];
+          }
+          cardState.dynamicStore[item.category].unshift({ hi: item.hi, en: item.en, src: item.src });
+        });
+
+        cardState.category = firstImportedCat;
+        cardState.quoteIdx = 0;
+        refreshCategoryDropdown();
+        loadCurrentLibraryQuote();
+
+        // Send backup to Google Sheet Admin Review queue
+        await sendUserCsvQuotesForAdminReview(validatedQuotes);
+
+        setFeedback(`✓ Loaded ${validatedQuotes.length} quotes into dropdown & sent to Admin Review queue!`, true);
+        showToast(`Validated & imported ${validatedQuotes.length} quotes!`);
+      };
+      reader.readAsText(file);
+    }
+
+    bindEl('downloadCsvTemplateBtn', 'click', downloadCsvTemplate);
+    bindEl('modalDownloadCsvBtn', 'click', downloadCsvTemplate);
+    bindEl('importQuotesInput', 'change', e => handleQuotesFileImport(e.target.files[0]));
+    bindEl('modalImportCsvInput', 'change', e => handleQuotesFileImport(e.target.files[0]));
+
+    bindEl('dynamicCategorySelect', 'change', e => {
+      cardState.category = e.target.value;
+      cardState.quoteIdx = 0;
+      if (cardState.category.includes('birthday')) {
+        cardState.salutation = 'Happy Birthday';
+        const sInp = document.getElementById('salutationInput');
+        if (sInp) sInp.value = 'Happy Birthday';
+      } else if (cardState.category.includes('anniversary')) {
+        cardState.salutation = 'Happy Anniversary';
+        const sInp = document.getElementById('salutationInput');
+        if (sInp) sInp.value = 'Happy Anniversary';
+      }
+      loadCurrentLibraryQuote();
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardState.langMode = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === cardState.langMode;
+          b.className = active
+            ? 'lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer'
+            : 'lang-btn py-1.5 px-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer';
+        });
+        if (cardState.langMode === 'regional') {
+          showToast('Paste your regional language text directly into the wish box!');
+        } else {
+          loadCurrentLibraryQuote();
+        }
+      });
+    });
+
+    function nextQuote() {
+      cardState.quoteIdx += 1;
+      loadCurrentLibraryQuote();
+    }
+    bindEl('shuffleQuoteBtn', 'click', nextQuote);
+    bindEl('quickNextWishStageBtn', 'click', nextQuote);
+
+    // Frame, Grid & Gradient Next Cyclers
+    bindEl('frameStyleSelect', 'change', e => {
+      cardState.frameIdx = Number(e.target.value) || 0;
+      renderCardToCanvas();
+    });
+    function cycleNextFrame() {
+      cardState.frameIdx = (cardState.frameIdx + 1) % FRAME_STYLES.length;
+      const sel = document.getElementById('frameStyleSelect');
+      if (sel) sel.value = String(cardState.frameIdx);
+      renderCardToCanvas();
+      showToast(`Frame: ${FRAME_STYLES[cardState.frameIdx].name}`);
+    }
+    bindEl('nextFrameBtn', 'click', cycleNextFrame);
+    bindEl('stageNextFrameBtn', 'click', cycleNextFrame);
+
+    bindEl('patternSelect', 'change', e => {
+      cardState.patternType = e.target.value;
+      renderCardToCanvas();
+    });
+    bindEl('nextGridPatternBtn', 'click', () => {
+      const idx = GRID_PATTERNS.findIndex(p => p.id === cardState.patternType);
+      const next = GRID_PATTERNS[(idx + 1) % GRID_PATTERNS.length];
+      cardState.patternType = next.id;
+      const sel = document.getElementById('patternSelect');
+      if (sel) sel.value = next.id;
+      renderCardToCanvas();
+      showToast(`Grid: ${next.name}`);
+    });
+
+    bindEl('gradientPatternSelect', 'change', e => {
+      cardState.gradientPatternId = e.target.value;
+      renderCardToCanvas();
+    });
+    bindEl('nextGradientPatternBtn', 'click', () => {
+      const idx = GRADIENT_PATTERNS.findIndex(g => g.id === cardState.gradientPatternId);
+      const next = GRADIENT_PATTERNS[(idx + 1) % GRADIENT_PATTERNS.length];
+      cardState.gradientPatternId = next.id;
+      const sel = document.getElementById('gradientPatternSelect');
+      if (sel) sel.value = next.id;
+      renderCardToCanvas();
+      showToast(`Gradient: ${next.name}`);
+    });
+
+    // Salutation Chips & Personalization Inputs
+    document.querySelectorAll('.sal-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        cardState.salutation = chip.dataset.sal;
+        const sInp = document.getElementById('salutationInput');
+        if (sInp) sInp.value = cardState.salutation;
+        renderCardToCanvas();
+      });
+    });
+
+    bindEl('salutationInput', 'input', e => { cardState.salutation = e.target.value; renderCardToCanvas(); });
+    bindEl('recipientNameInput', 'input', e => { cardState.recipientName = e.target.value; renderCardToCanvas(); });
+    bindEl('fontComboSelect', 'change', e => { cardState.fontCombo = e.target.value; renderCardToCanvas(); });
+    bindEl('fontSizeSlider', 'input', e => {
+      cardState.messageFontSize = Number(e.target.value) || 34;
+      const lbl = document.getElementById('fontSizeValueLabel');
+      if (lbl) lbl.textContent = `${cardState.messageFontSize}px`;
+      renderCardToCanvas();
+    });
+    bindEl('messageBodyInput', 'input', e => {
+      cardState.messageBody = e.target.value;
+      updateCharCount();
+      renderCardToCanvas();
+    });
+    bindEl('subtitleSourceInput', 'input', e => { cardState.subtitleSource = e.target.value; renderCardToCanvas(); });
+    bindEl('senderNameInput', 'input', e => { cardState.senderName = e.target.value; renderCardToCanvas(); });
+
+    bindEl('advanceDaysSelect', 'change', e => {
+      cardState.advanceMode = e.target.value;
+      const wrap = document.getElementById('customAdvanceDateWrap');
+      if (wrap) wrap.classList.toggle('hidden', cardState.advanceMode !== 'custom');
+      renderCardToCanvas();
+    });
+    bindEl('customAdvanceDateInput', 'change', e => { cardState.customAdvanceDate = e.target.value; renderCardToCanvas(); });
+
+    document.querySelectorAll('.emoji-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById('messageBodyInput');
+        if (!box) return;
+        const emoji = btn.dataset.emoji;
+        const start = box.selectionStart ?? box.value.length;
+        const end = box.selectionEnd ?? box.value.length;
+        box.value = box.value.slice(0, start) + emoji + box.value.slice(end);
+        cardState.messageBody = box.value;
+        updateCharCount();
+        renderCardToCanvas();
+      });
+    });
+
+    // Base Themes & 4 Dedicated Independent Color Pickers
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardState.themeKey = btn.dataset.theme;
+        const t = CARD_THEMES[cardState.themeKey];
+        if (t) {
+          cardState.patternColor = t.pattern;
+          cardState.salutationColor = t.accent;
+          cardState.textColor = t.text;
+          cardState.frameTintColor = t.accent;
+          const pInp = document.getElementById('patternColorInput');
+          const sInp = document.getElementById('salutationColorInput');
+          const tInp = document.getElementById('textColorInput');
+          const fInp = document.getElementById('frameTintInput');
+          if (pInp) pInp.value = t.pattern;
+          if (sInp) sInp.value = t.accent;
+          if (tInp) tInp.value = t.text;
+          if (fInp) fInp.value = t.accent;
+        }
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          const active = b.dataset.theme === cardState.themeKey;
+          b.className = active
+            ? 'theme-btn py-1.5 px-1 rounded-lg bg-slate-800 border border-amber-400 text-[10px] font-bold text-amber-300 cursor-pointer'
+            : 'theme-btn py-1.5 px-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-semibold text-slate-300 cursor-pointer';
+        });
+        renderCardToCanvas();
+      });
+    });
+
+    bindEl('patternColorInput', 'input', e => { cardState.patternColor = e.target.value; renderCardToCanvas(); });
+    bindEl('salutationColorInput', 'input', e => { cardState.salutationColor = e.target.value; renderCardToCanvas(); });
+    bindEl('textColorInput', 'input', e => { cardState.textColor = e.target.value; renderCardToCanvas(); });
+    bindEl('frameTintInput', 'input', e => { cardState.frameTintColor = e.target.value; renderCardToCanvas(); });
+
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardState.aspectRatio = btn.dataset.ratio;
+        document.querySelectorAll('.ratio-btn').forEach(b => {
+          const active = b.dataset.ratio === cardState.aspectRatio;
+          b.className = active
+            ? 'ratio-btn py-1.5 px-1.5 rounded-lg text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer'
+            : 'ratio-btn py-1.5 px-1.5 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white cursor-pointer';
+        });
+        renderCardToCanvas();
+      });
+    });
+
+    bindEl('showDateStampCheck', 'change', e => { cardState.showDateStamp = e.target.checked; renderCardToCanvas(); });
+
+    // Background Image Upload + Fade + Zoom
+    bindEl('bgImageUploadInput', 'change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          cardState.bgImg = img;
+          const wrap = document.getElementById('bgImageControlsWrap');
+          const clr = document.getElementById('clearBgImageBtn');
+          if (wrap) { wrap.classList.remove('hidden'); wrap.classList.add('grid'); }
+          if (clr) clr.classList.remove('hidden');
+          renderCardToCanvas();
+          showToast('Background image added! Adjust fade & zoom below.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    bindEl('bgOpacitySlider', 'input', e => {
+      const pct = Number(e.target.value) || 35;
+      cardState.bgOpacity = pct / 100;
+      const lbl = document.getElementById('bgOpacityVal');
+      if (lbl) lbl.textContent = `${pct}%`;
+      renderCardToCanvas();
+    });
+
+    bindEl('bgZoomSlider', 'input', e => {
+      const pct = Number(e.target.value) || 100;
+      cardState.bgZoom = pct / 100;
+      const lbl = document.getElementById('bgZoomVal');
+      if (lbl) lbl.textContent = `${pct}%`;
+      renderCardToCanvas();
+    });
+
+    bindEl('clearBgImageBtn', 'click', () => {
+      cardState.bgImg = null;
+      const wrap = document.getElementById('bgImageControlsWrap');
+      const clr = document.getElementById('clearBgImageBtn');
+      if (wrap) { wrap.classList.add('hidden'); wrap.classList.remove('grid'); }
+      if (clr) clr.classList.add('hidden');
+      renderCardToCanvas();
+    });
+
+    // Honoree & Sender Photos + Resizable Frame Sliders + Zoom/Pan
+    function loadImageFile(file, targetSlot) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          if (targetSlot === 'creator') {
+            cardState.creatorImg = img;
+            const adj = document.getElementById('creatorPhotoAdjustWrap');
+            if (adj) adj.classList.remove('hidden');
+            showToast('Sender photo added! Use Frame Size slider to enlarge.');
+          } else {
+            cardState.uploadedImg = img;
+            const adj = document.getElementById('receiverPhotoAdjustWrap');
+            if (adj) adj.classList.remove('hidden');
+            showToast('Honoree photo added! Use Frame Size slider to enlarge.');
+          }
+          const clr = document.getElementById('clearPhotosBtn');
+          if (clr) clr.classList.remove('hidden');
+          renderCardToCanvas();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    bindEl('photoUploadInput', 'change', e => loadImageFile(e.target.files[0], 'receiver'));
+    bindEl('creatorPhotoInput', 'change', e => loadImageFile(e.target.files[0], 'creator'));
+    bindEl('receiverShapeSelect', 'change', e => { cardState.receiverShape = e.target.value; renderCardToCanvas(); });
+    bindEl('creatorShapeSelect', 'change', e => { cardState.creatorShape = e.target.value; renderCardToCanvas(); });
+
+    bindEl('recFrameSizeSlider', 'input', e => {
+      cardState.recFrameSize = Number(e.target.value) || 82;
+      const lbl = document.getElementById('recFrameSizeLabel');
+      if (lbl) lbl.textContent = `${cardState.recFrameSize}px`;
+      renderCardToCanvas();
+    });
+    bindEl('creFrameSizeSlider', 'input', e => {
+      cardState.creFrameSize = Number(e.target.value) || 48;
+      const lbl = document.getElementById('creFrameSizeLabel');
+      if (lbl) lbl.textContent = `${cardState.creFrameSize}px`;
+      renderCardToCanvas();
+    });
+
+    bindEl('recZoomSlider', 'input', e => { cardState.recZoom = (Number(e.target.value) || 100) / 100; renderCardToCanvas(); });
+    bindEl('recPanXSlider', 'input', e => { cardState.recPanX = Number(e.target.value) || 0; renderCardToCanvas(); });
+    bindEl('recPanYSlider', 'input', e => { cardState.recPanY = Number(e.target.value) || 0; renderCardToCanvas(); });
+    bindEl('creZoomSlider', 'input', e => { cardState.creZoom = (Number(e.target.value) || 100) / 100; renderCardToCanvas(); });
+    bindEl('crePanXSlider', 'input', e => { cardState.crePanX = Number(e.target.value) || 0; renderCardToCanvas(); });
+    bindEl('crePanYSlider', 'input', e => { cardState.crePanY = Number(e.target.value) || 0; renderCardToCanvas(); });
+
+    document.querySelectorAll('.cpos-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardState.creatorPhotoPos = btn.dataset.cpos || 'left';
+        document.querySelectorAll('.cpos-btn').forEach(b => {
+          const active = b.dataset.cpos === cardState.creatorPhotoPos;
+          b.className = active
+            ? 'cpos-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-semibold cursor-pointer'
+            : 'cpos-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700 font-semibold cursor-pointer';
+        });
+        renderCardToCanvas();
+      });
+    });
+
+    bindEl('clearPhotosBtn', 'click', () => {
+      cardState.uploadedImg = null;
+      cardState.creatorImg = null;
+      const clr = document.getElementById('clearPhotosBtn');
+      const rAdj = document.getElementById('receiverPhotoAdjustWrap');
+      const cAdj = document.getElementById('creatorPhotoAdjustWrap');
+      if (clr) clr.classList.add('hidden');
+      if (rAdj) rAdj.classList.add('hidden');
+      if (cAdj) cAdj.classList.add('hidden');
+      renderCardToCanvas();
+    });
+
+    // Quote Browser Modal
+    function openQuoteBrowserModal() {
+      const pool = getActiveCategoryPool();
+      const titleEl = document.getElementById('quoteBrowserTitle');
+      const listEl = document.getElementById('quoteBrowserList');
+      if (titleEl) titleEl.textContent = `${cardState.category.toUpperCase()} — Pick Any Wish (${pool.length} Available)`;
+      if (listEl) {
+        listEl.innerHTML = pool.map((q, idx) => `
+          <button type="button" data-qidx="${idx}"
+            class="pick-quote-row w-full text-left p-3 rounded-2xl bg-slate-950/85 hover:bg-slate-800 border ${idx === (cardState.quoteIdx % pool.length) ? 'border-amber-400' : 'border-slate-800'} transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-mono text-amber-400 font-bold">#${idx + 1} • ${q.src || 'World Sathi'}</span>
+              <span class="text-[10px] text-emerald-300 font-semibold">Click to Use →</span>
+            </div>
+            ${q.hi ? `<p class="text-xs sm:text-sm text-amber-100 font-medium leading-snug">${q.hi}</p>` : ''}
+            ${q.en ? `<p class="text-xs text-slate-300 mt-1 leading-snug">${q.en}</p>` : ''}
+          </button>
+        `).join('');
+
+        listEl.querySelectorAll('.pick-quote-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            cardState.quoteIdx = Number(btn.dataset.qidx) || 0;
+            loadCurrentLibraryQuote();
+            const m = document.getElementById('quoteBrowserModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+          });
+        });
+      }
+      const modal = document.getElementById('quoteBrowserModal');
+      if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    }
+
+    bindEl('openQuoteBankBtn', 'click', openQuoteBrowserModal);
+    bindEl('browseCategoryListBtn', 'click', openQuoteBrowserModal);
+    bindEl('stagePickListBtn', 'click', openQuoteBrowserModal);
+    bindEl('closeQuoteBrowserBtn', 'click', () => {
+      const m = document.getElementById('quoteBrowserModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+
+    // Download & Lead Gate
+    function downloadDataUrl(dataUrl, filename) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openUnlockModal(mode) {
+      pendingUnlockMode = mode;
+      const m = document.getElementById('batchUnlockModal');
+      const batchWrap = document.getElementById('batchPackSelectorWrap');
+      const fieldsBlock = document.getElementById('leadFieldsBlock');
+      const unlockedBanner = document.getElementById('alreadyUnlockedBanner');
+      const unlockedLabel = document.getElementById('unlockedUserLabel');
+      const nameInp = document.getElementById('leadNameInp');
+      const emailInp = document.getElementById('leadEmailInp');
+
+      if (batchWrap) batchWrap.classList.toggle('hidden', mode !== 'batch');
+
+      let savedProfile = null;
+      try { savedProfile = JSON.parse(localStorage.getItem(WISHES_UNLOCK_KEY) || 'null'); } catch (e) {}
+
+      if (savedProfile && savedProfile.email) {
+        if (fieldsBlock) fieldsBlock.classList.add('hidden');
+        if (nameInp) nameInp.required = false;
+        if (emailInp) emailInp.required = false;
+        if (unlockedBanner) unlockedBanner.classList.remove('hidden');
+        if (unlockedLabel) unlockedLabel.textContent = `Welcome back, ${savedProfile.name || savedProfile.email}!`;
+      } else {
+        if (fieldsBlock) fieldsBlock.classList.remove('hidden');
+        if (nameInp) nameInp.required = true;
+        if (emailInp) emailInp.required = true;
+        if (unlockedBanner) unlockedBanner.classList.add('hidden');
+      }
+
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    bindEl('resetUnlockUserBtn', 'click', () => {
+      try { localStorage.removeItem(WISHES_UNLOCK_KEY); } catch (e) {}
+      openUnlockModal(pendingUnlockMode);
+    });
+
+    bindEl('downloadSinglePngBtn', 'click', () => {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(WISHES_UNLOCK_KEY) || 'null'); } catch (e) {}
+      if (saved && saved.email) {
+        downloadDataUrl(renderCardToCanvas(), `worldsathi-${cardState.category}-card.png`);
+        showToast('High-DPI Card (.PNG) downloaded!');
+      } else {
+        openUnlockModal('single');
+      }
+    });
+
+    bindEl('batchPackUnlockBtn', 'click', () => openUnlockModal('batch'));
+    bindEl('closeBatchModalBtn', 'click', () => {
+      const m = document.getElementById('batchUnlockModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+
+    bindEl('batchLeadForm', 'submit', async e => {
+      e.preventDefault();
+      const isBatch = pendingUnlockMode === 'batch';
+      const days = isBatch ? Math.min(30, Math.max(1, Number(document.getElementById('batchDaysSelect').value) || 7)) : 1;
+
+      let savedProfile = null;
+      try { savedProfile = JSON.parse(localStorage.getItem(WISHES_UNLOCK_KEY) || 'null'); } catch (err) {}
+
+      if (!savedProfile || !savedProfile.email) {
+        const name = document.getElementById('leadNameInp').value.trim();
+        const email = document.getElementById('leadEmailInp').value.trim();
+        const rawPhone = document.getElementById('leadPhoneInp').value.trim();
+        const errEl = document.getElementById('batchPhoneErr');
+
+        let cleanPhone = '';
+        if (rawPhone) {
+          const cleaned = rawPhone.replace(/[\s\-().]/g, '');
+          const digitsOnly = cleaned.replace(/^\+/, '');
+          if (!/^\+?[1-9]\d{9,14}$/.test(cleaned) || /^(\d)\1{6,}$/.test(digitsOnly)) {
+            if (errEl) {
+              errEl.textContent = 'Please enter a valid 10–15 digit WhatsApp/mobile number (or leave blank).';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          cleanPhone = cleaned;
+        }
+        if (errEl) errEl.classList.add('hidden');
+        try { localStorage.setItem(WISHES_UNLOCK_KEY, JSON.stringify({ name, email, phone: cleanPhone })); } catch (err) {}
+
+        const webAppUrl = getActiveWebAppUrl();
+        if (webAppUrl && !webAppUrl.includes('PASTE_YOUR_')) {
+          try {
+            const body = new URLSearchParams({
+              name, email, phone: cleanPhone || 'Not provided',
+              updatesOptIn: 'Yes',
+              brandCustomized: `Wishes-${cardState.category}`,
+              watchCount: String(days),
+              citiesSelected: `${cardState.langMode} | ${cardState.salutation}`,
+              sourcePage: window.location.href
+            });
+            await fetch(webAppUrl, {
+              method: 'POST', mode: 'no-cors',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+              body: body.toString()
+            });
+          } catch (err) {}
+        }
+      }
+
+      const m = document.getElementById('batchUnlockModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+
+      if (!isBatch) {
+        downloadDataUrl(renderCardToCanvas(), `worldsathi-${cardState.category}-card.png`);
+        showToast('Unlocked & downloaded your High-DPI Card (.PNG)!');
+        return;
+      }
+
+      const origIdx = cardState.quoteIdx;
+      const pool = getActiveCategoryPool();
+      for (let d = 0; d < days; d++) {
+        cardState.quoteIdx = origIdx + d;
+        const targetDate = new Date(Date.now() + d * 86400000);
+        const dateStr = targetDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const item = pool[cardState.quoteIdx % pool.length];
+        cardState.messageBody = formatQuoteForMode(item);
+        cardState.subtitleSource = item.src;
+        downloadDataUrl(renderCardToCanvas(dateStr), `worldsathi-day-${d + 1}-${cardState.category}.png`);
+        await new Promise(r => setTimeout(r, 220));
+      }
+      cardState.quoteIdx = origIdx;
+      loadCurrentLibraryQuote();
+    });
+
+    // 5 Multi-Line Share & Challenge Captions (With Clean Line Breaks)
+    function buildShareChallengeCaption() {
+      const rec = cardState.recipientName ? ` for ${cardState.recipientName}` : '';
+      const sender = cardState.senderName ? `\n— ${cardState.senderName}` : '';
+      const url = window.location.href.startsWith('http') ? window.location.href.split('#')[0] : 'https://worldsathi.com';
+
+      const styles = [
+        // 1. Friendly Challenge
+        `✨ Look at this custom blessing card I just crafted${rec}!\n\n` +
+        `🎨 Designed in seconds with Sanskriti & Wishes Studio.\n` +
+        `🏆 Think you can design an even prettier card than mine?\n\n` +
+        `👉 Create yours free in Hindi, English or your regional language:\n${url}`,
+
+        // 2. Warm Family Blessing
+        `🙏 Sending heartfelt wishes${rec} with a custom-designed card! 🌸\n` +
+        `${sender}\n\n` +
+        `✨ Want to create personalized daily wisdom, birthday & anniversary cards with photos?\n` +
+        `👉 Try it free on World Sathi:\n${url}`,
+
+        // 3. Creative Designer Brag
+        `🔥 Just turned a simple wish into a studio-grade card${rec} in 30 seconds!\n\n` +
+        `🖼️ Custom frame, cultural grid & personal photo included.\n` +
+        `💡 Challenge: Make one for someone you care about today!\n\n` +
+        `👉 Start creating free here:\n${url}`,
+
+        // 4. Festival / Celebration
+        `🪔 Celebrating special moments with a personalized card${rec}! 💐\n\n` +
+        `🌟 Every wish deserves a memorable frame.\n` +
+        `👉 Design & download your own celebration card free:\n${url}`,
+
+        // 5. Short & Crisp Status
+        `🌸 Crafted with love on World Sathi${rec}! ✨\n\n` +
+        `Create your own custom blessing card free:\n${url}`
+      ];
+
+      return styles[captionStyleIdx % styles.length];
+    }
+
+    function syncShareCaptionUI() {
+      const cap = buildShareChallengeCaption();
+      const box = document.getElementById('shareCaptionInput');
+      const wa = document.getElementById('waShareAnchor');
+      const sel = document.getElementById('shareCaptionStyleSelect');
+      if (box) box.value = cap;
+      if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(cap)}`;
+      if (sel) sel.value = String(captionStyleIdx % 5);
+    }
+
+    function openShareModal() {
+      const img = document.getElementById('sharePreviewImg');
+      if (img) img.src = renderCardToCanvas();
+      syncShareCaptionUI();
+      const modal = document.getElementById('shareModal');
+      if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    }
+
+    bindEl('topShareCardBtn', 'click', openShareModal);
+    bindEl('shareWhatsappModalBtn', 'click', openShareModal);
+    bindEl('stageShareBtn', 'click', openShareModal);
+    bindEl('closeShareModalBtn', 'click', () => {
+      const m = document.getElementById('shareModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+    bindEl('shareCaptionStyleSelect', 'change', e => {
+      captionStyleIdx = Number(e.target.value) || 0;
+      syncShareCaptionUI();
+    });
+    bindEl('cycleCaptionBtn', 'click', () => {
+      captionStyleIdx = (captionStyleIdx + 1) % 5;
+      syncShareCaptionUI();
+    });
+    bindEl('shareCaptionInput', 'input', e => {
+      const wa = document.getElementById('waShareAnchor');
+      if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(e.target.value)}`;
+    });
+    bindEl('copyCaptionBtn', 'click', () => {
+      const box = document.getElementById('shareCaptionInput');
+      if (!box) return;
+      box.select();
+      document.execCommand('copy');
+      showToast('Formatted challenge caption copied with line breaks!');
+    });
+    bindEl('modalDownloadPngBtn', 'click', () => {
+      downloadDataUrl(renderCardToCanvas(), `worldsathi-${cardState.category}-card.png`);
+      const box = document.getElementById('shareCaptionInput');
+      if (box) { box.select(); document.execCommand('copy'); }
+      showToast('PNG downloaded & challenge caption copied!');
+    });
+
+    // Complete Help Manual Download (.MD)
+    function downloadUserGuideMd() {
+      const md = `# Sanskriti & Wishes Card Studio — Complete Help Manual & Playbook
+
+> **Official Documentation by WorldSathi.com** — Everything you need to create, customize, batch-generate, and share heartfelt multilingual greeting & wisdom cards.
+
+---
+
+## 1. Introduction — What Is Sanskriti & Wishes Card Studio?
+
+**Sanskriti & Wishes Card Studio** is an interactive, zero-dependency greeting and wisdom card studio crafted by **World Sathi**. Designed for mobile-first creators, families, educators, spiritual groups, and businesses, it turns meaningful thoughts into high-DPI visual keepsakes in seconds.
+
+Whether you want to send a daily *Ramayana* or *Bhagavad Gita* reflection on WhatsApp Status, craft a personalized Birthday or Anniversary card featuring both the Honoree's and Sender's photos, or generate a 30-day monthly bundle of dated morning blessings, everything runs smoothly right in your browser.
+
+---
+
+## 2. Complete Feature Overview
+
+### A. Multilingual & Regional Script Engine
+- **4 Seamless Modes:** Switch between **Hindi + English (Bilingual)**, **हिन्दी (Pure Devanagari)**, **English**, and **Regional Paste** (supporting Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi, Odia, Urdu, or any Unicode language).
+- **20 One-Tap Expressive Emojis:** Insert auspicious and celebratory emojis (\`🙏 🪔 🌸 ✨ 🎂 💐 ❤️ 🌞 🎉 🕉️ 🌺 🪷 🌟 🥳 🎊 🎁 💖 🕊️ 🌈 😊\`) directly at your cursor position.
+- **5 Curated Font Pairings + Text Size Slider:** Pair classic editorial serifs with crisp Devanagari typography and scale message text from \`22px\` to \`54px\`.
+
+### B. Crowdsourced CSV Quote Library & Admin Moderation Pipeline
+- **5-Quote Sample CSV Template:** Click **CSV Format** to download \`WorldSathi-Quotes-Sample-Template.csv\` pre-filled with 5 sample rows across \`Category, Hindi_Wish, English_Wish, Source_Tag\`.
+- **Instant Session Unlock + Admin Review Queue:** When you upload a validated \`.csv\` file, your custom categories and wishes immediately appear in your personal Category dropdown for the active session, while a backup copy is routed to the Google Sheet \`UserSubmittedQuotes\` tab for Admin review and promotion to the global library.
+
+### C. Visual Styling: 36 Frames, 32 Grids, 24 Gradients & Independent Colors
+- **36 Colorful Border Frames:** Cycle through Royal Double Gold, Sacred Lotus Medallions, Temple Palace Arch, Peacock Teal, Marigold Ribbon, Mughal Mihrab, and 30 more designs.
+- **32 Background Grid Patterns:** Layer Sacred Mandala Rings, Yantra Lattice, Diamond Jali, Honeycomb Hexagons, Rudraksha Bead Grid, Peacock Arcs, and more.
+- **24 Gradient Color Overlays + Custom Background Image:** Add subtle radial or diagonal color glows, upload any background photo with **Fade (Opacity)** and **Zoom** sliders, or place draggable geometric shapes directly on the canvas.
+- **4 Independent Color Pickers:** Control **Grid Lines Only**, **Salutation & Sender**, **Main Wish Text**, and **Frame Tint** separately so changing a grid color never overrides your greeting text.
+
+### D. Resizable Honoree & Sender Portraits (5 Frame Shapes)
+- **Honoree Photo (Top):** Frame the recipient ("Presented To") photo in a **Circle, Rounded Square, Rectangle, Star, or Hexagon** frame.
+- **Sender's Photo (Bottom Left, Right, or Both):** Showcase the sender's portrait in the bottom corners.
+- **Smart Auto-Reflow Frame Size Sliders:** Enlarge either photo frame smoothly using the **Frame Size Slider**—the studio automatically shifts surrounding text so nothing overlaps.
+
+### E. Advance Date Scheduling & 3 / 7 / 30-Day Batch Packs
+- **Schedule Ahead:** Stamp cards with **Today's Date**, **+1 to +15 Days Ahead**, or **Any Custom Future Date**.
+- **Batch Pack Generator:** Export **3-Day, 7-Day Weekly, or 30-Day Monthly** dated card sets in one click.
+
+---
+
+## 3. Step-by-Step How-To Guide
+
+1. **Pick or Upload Quotes:** Choose a category from the top dropdown (e.g., *Ramayana Wisdom*, *Bhagavad Gita*, *Birthday Wishes*), or click **CSV Format** → add your wishes → **Upload CSV**.
+2. **Personalize Salutation & Names:** Select a salutation chip (*सादर प्रणाम*, *Presented To*, *Happy Birthday*), enter the **Honoree Name**, edit the wish text, and customize **Sent By / Sender's Name**.
+3. **Add & Resize Photos:** Upload the **Honoree Photo** and/or **Sender's Photo**, choose frame shapes, and adjust **Frame Size**, **Zoom**, and **Pan X/Y**.
+4. **Style Frames, Grids & Colors:** Click **Next Frame** or browse the 36 frames, 32 grid patterns, and 24 gradient overlays. Fine-tune individual colors if desired.
+5. **Download or Share:** Click **Download Card Image (.PNG)** for a high-DPI image, or click **Share + Challenge** to pick from 5 multi-line WhatsApp/social challenge captions.
+
+---
+
+## 4. Popular Use Cases
+
+- **Daily WhatsApp Status & Facebook Stories:** Post inspiring morning shlokas and thoughts with your family name or brand signature.
+- **Personalized Birthday & Anniversary Greetings:** Combine the honoree's portrait at the top with your family photo at the bottom corner.
+- **Festivals & Cultural Occasions:** Create auspicious cards for Diwali, Navratri, Ram Navami, Janmashtami, Guru Purnima, and New Year.
+- **Schools, Coaching Institutes & Spiritual Groups:** Generate a full 30-day monthly pack of daily thought-for-the-day cards in minutes.
+- **Client & Community Appreciation:** Send "Presented To" milestone cards with your organization's custom colors.
+
+---
+
+## 5. Frequently Asked Questions (FAQ)
+
+**Q1: How does the CSV upload work for users vs. the Admin?**  
+When a user uploads a properly formatted \`.csv\` file, the studio validates the columns (\`Category, Hindi_Wish, English_Wish, Source_Tag\`), loads those quotes immediately into that user's active Category dropdown, and sends a backup copy to the Google Sheet \`UserSubmittedQuotes\` tab. Once the Admin reviews and approves them, they become available to all users!
+
+**Q2: Will changing the Background Grid color change my Salutation or Main Text color?**  
+No. **Grid Lines Only**, **Salutation & Sender**, **Main Wish Text**, and **Frame Tint** each have their own independent color picker.
+
+**Q3: What happens when I increase the Honoree or Sender Photo Frame Size?**  
+The canvas layout engine automatically recalculates vertical spacing and margins so your greeting, wish text, and footer shift cleanly without overlapping the larger photo frame.
+
+**Q4: Can I paste text in Marathi, Gujarati, Tamil, Telugu, or Bengali?**  
+Yes! Select **Regional Paste** in Section 1 and paste text in any Indian or international Unicode script directly into the wish box.
+`;
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'WorldSathi-Sanskriti-Wishes-Help-Manual.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Complete Help Manual (.MD)!');
+    }
+
+    bindEl('openHelpGuideBtn', 'click', () => {
+      const m = document.getElementById('helpGuideModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    });
+    bindEl('footerGuideLinkBtn', 'click', () => {
+      const m = document.getElementById('helpGuideModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    });
+    bindEl('closeHelpGuideBtn', 'click', () => {
+      const m = document.getElementById('helpGuideModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+    bindEl('downloadGuideMdBtn', 'click', downloadUserGuideMd);
+    bindEl('bottomDownloadGuideBtn', 'click', downloadUserGuideMd);
+
+    // Sheet Sync Config & Live Category Loader
+    bindEl('sheetConfigBtn', 'click', () => {
+      const m = document.getElementById('sheetConfigModal');
+      const inp = document.getElementById('webhookUrlInput');
+      const cur = getActiveWebAppUrl();
+      if (inp) inp.value = cur.includes('PASTE_YOUR_') ? '' : cur;
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    });
+    bindEl('closeSheetConfigBtn', 'click', () => {
+      const m = document.getElementById('sheetConfigModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    });
+
+    async function fetchQuotesFromGoogleSheet() {
+      const url = getActiveWebAppUrl();
+      if (!url || url.includes('PASTE_YOUR_')) return;
+      try {
+        const res = await fetch(`${url}?action=quotes`);
+        const data = await res.json();
+        if (data && data.ok && data.quotesByCategory) {
+          Object.entries(data.quotesByCategory).forEach(([cat, items]) => {
+            if (Array.isArray(items) && items.length > 0) {
+              cardState.dynamicStore[cat] = items;
+            }
+          });
+          refreshCategoryDropdown();
+          loadCurrentLibraryQuote();
+          showToast('Synced approved categories & wishes from Google Sheet!');
+        }
+      } catch (e) {}
+    }
+
+    bindEl('saveWebhookUrlBtn', 'click', async () => {
+      const inp = document.getElementById('webhookUrlInput');
+      const val = (inp ? inp.value : '').trim();
+      if (val && val.startsWith('https://')) {
+        try { localStorage.setItem(WEBHOOK_STORAGE_KEY, val); } catch (e) {}
+        const m = document.getElementById('sheetConfigModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        await fetchQuotesFromGoogleSheet();
+      } else {
+        showToast('Please enter a valid https://.../exec URL');
+      }
+    });
+
+    // Clean Reset Button
+    bindEl('resetStudioBtn', 'click', () => {
+      cardState.category = 'ramayana';
+      cardState.quoteIdx = 0;
+      cardState.langMode = 'bilingual';
+      cardState.salutation = 'सादर प्रणाम';
+      cardState.recipientName = '';
+      cardState.fontCombo = 'classic';
+      cardState.messageFontSize = 34;
+      cardState.themeKey = 'saffron';
+      cardState.frameIdx = 0;
+      cardState.patternType = 'mandala';
+      cardState.gradientPatternId = 'none';
+      cardState.patternColor = '#f59e0b';
+      cardState.salutationColor = '#fbbf24';
+      cardState.textColor = '#fffbeb';
+      cardState.frameTintColor = '#fbbf24';
+      cardState.bgImg = null;
+      cardState.uploadedImg = null;
+      cardState.creatorImg = null;
+      cardState.recFrameSize = 82;
+      cardState.creFrameSize = 48;
+      cardState.bgShapes = [];
+      cardState.selectedShapeId = null;
+
+      const recInp = document.getElementById('recipientNameInput');
+      const salInp = document.getElementById('salutationInput');
+      const fSlider = document.getElementById('fontSizeSlider');
+      const fVal = document.getElementById('fontSizeValueLabel');
+      const frSel = document.getElementById('frameStyleSelect');
+      const pSel = document.getElementById('patternSelect');
+      const gSel = document.getElementById('gradientPatternSelect');
+      if (recInp) recInp.value = '';
+      if (salInp) salInp.value = 'सादर प्रणाम';
+      if (fSlider) fSlider.value = '34';
+      if (fVal) fVal.textContent = '34px';
+      if (frSel) frSel.value = '0';
+      if (pSel) pSel.value = 'mandala';
+      if (gSel) gSel.value = 'none';
+
+      refreshCategoryDropdown();
+      loadCurrentLibraryQuote();
+      showToast('Studio reset to default design!');
+    });
+
+    bindEl('mobileJumpCustomizeBtn', 'click', () => {
+      const sb = document.getElementById('customizerSidebar');
+      if (sb) sb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Initialize Studio
+    populateSelectOptions();
+    refreshCategoryDropdown();
+    loadCurrentLibraryQuote();
+    fetchQuotesFromGoogleSheet();
+  </script>
+</body>
+</html>
